@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Denim Store Kochi — Wholesale Company. Premium jeans, linen, shorts, cotton pants, Armani trousers, and formal wear." />
+  <title>Denim Store Kochi — Wholesale Menswear</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg" />
+
+  <!-- Google Fonts (Playfair Display, Montserrat, Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS (Play CDN) + Separated Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./js/tailwind.config.js"></script>
+
+  <!-- Separated Stylesheets: Variables, Typography, Custom Component Styles -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/typography.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="bg-white text-brand-dark antialiased">
+
+  <!-- ========================================================================
+       HEADER / NAVIGATION BAR
+       ======================================================================== -->
+  <header id="siteHeader" class="site-header sticky top-0 z-40 w-full">
+    <div class="site-container header-inner">
+      <!-- Brand Logo -->
+      <a href="#home" class="header-logo-link" aria-label="Denim Store Kochi Home">
+        <img src="./assets/images/logo.svg" alt="Denim Store Kochi - Wholesale Company" class="header-logo-img" />
+      </a>
+
+      <!-- Primary Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home" class="typo-nav nav-link is-active">Home</a>
+        <a href="#new-arrivals" class="typo-nav nav-link">New Arrivals</a>
+        <a href="#categories" class="typo-nav nav-link">Collections</a>
+        <a href="#location" class="typo-nav nav-link">Contact</a>
+        <a href="#enquiry" class="typo-nav nav-link">About</a>
+        <a href="#enquiry" class="typo-nav nav-link">Blog</a>
+      </nav>
+
+      <!-- Utility Icons -->
+      <div class="header-actions">
+        <button id="searchOpenBtn" type="button" class="icon-btn" aria-label="Search products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+        </button>
+
+        <a href="#new-arrivals" class="icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" />
+          </svg>
+        </a>
+
+        <a href="#new-arrivals" class="icon-btn" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M6 8h12l-1 12H7L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" class="icon-btn mobile-menu-toggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="mobileBackdrop" class="mobile-backdrop hidden"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-header">
+      <img src="./assets/images/logo.svg" alt="Denim Store Kochi" class="h-10 w-auto"
+        style="height: 40px; width: auto;" />
+      <button id="mobileDrawerClose" type="button" class="icon-btn" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="#home" class="typo-nav">Home</a>
+      <a href="#new-arrivals" class="typo-nav">New Arrivals</a>
+      <a href="#categories" class="typo-nav">Collections</a>
+      <a href="#location" class="typo-nav">Contact</a>
+      <a href="#enquiry" class="typo-nav">About</a>
+      <a href="#enquiry" class="typo-nav">Blog</a>
+    </nav>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div id="searchOverlay" class="search-overlay" aria-hidden="true">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="m20 20-3.8-3.8" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search jeans, linen, cotton pants, code KLC13..."
+          class="search-input-field" />
+        <button id="searchCloseBtn" type="button" class="typo-action-link" style="color: #6b7280;">
+          Esc
+        </button>
+      </div>
+      <div class="search-tags">
+        <span class="typo-spec-label">Popular:</span>
+        <a href="#categories" class="search-tag">Straight Fit</a>
+        <a href="#categories" class="search-tag">Linen</a>
+        <a href="#categories" class="search-tag">Armani</a>
+        <a href="#categories" class="search-tag">Formal</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         HERO BANNER SECTION
+         ====================================================================== -->
+    <section id="home" class="hero-section">
+      <!-- Background Studio Image -->
+      <img id="heroImage" src="./assets/images/hero-denim.jpg"
+        alt="Model wearing light-wash denim jacket and straight-fit jeans" class="hero-bg-image" />
+      <!-- Soft Gradient Overlay for Typography Contrast -->
+      <div class="hero-overlay"></div>
+
+      <!-- Hero Content -->
+      <div class="site-container hero-inner">
+        <div class="hero-heading-wrap">
+          <h1 id="heroTitle" class="typo-hero-title transition-opacity duration-200">
+            DENIM THAT<br />
+            DEFINES YOUR<br />
+            STYLE.
+          </h1>
+        </div>
+
+        <!-- Bottom Action Pills -->
+        <div class="hero-actions">
+          <a href="#new-arrivals" class="hero-btn-primary">Shop Collection</a>
+          <a href="#categories" class="hero-btn-secondary">Explore Lookbook</a>
+        </div>
+      </div>
+
+      <!-- Right Vertical Slider Pagination Dots -->
+      <div class="hero-dots" role="group" aria-label="Hero slide pagination">
+        <button type="button" class="hero-dot is-active" aria-label="Slide 1" aria-pressed="true"></button>
+        <button type="button" class="hero-dot" aria-label="Slide 2" aria-pressed="false"></button>
+        <button type="button" class="hero-dot" aria-label="Slide 3" aria-pressed="false"></button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SHOP BY CATEGORY SECTION
+         ====================================================================== -->
+    <section id="categories" class="section-categories">
+      <div class="site-container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <div>
+            <p class="typo-eyebrow section-eyebrow">Browse</p>
+            <h2 class="typo-section-title">Shop by Category</h2>
+          </div>
+          <a href="#new-arrivals" class="typo-action-link action-arrow-link">
+            <span>View All</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- 6-Column Category Cards -->
+        <div class="category-grid reveal">
+          <!-- Card 1: Jeans -->
+          <a href="#new-arrivals" class="category-card">
+            <img src="./assets/images/cat-jeans.jpg" alt="Jeans collection" loading="lazy" />
+            <div class="category-card-overlay"></div>
+            <div class="category-card-content">
+              <h3 class="typo-category-name">Jeans</h3>
+              <p class="typo-category-count">124 Items</p>
+            </div>
+          </a>
+
+          <!-- Card 2: Linen -->
+          <a href="#new-arrivals" class="category-card">
+            <img src="./assets/images/cat-linen.jpg" alt="Linen collection" loading="lazy" />
+            <div class="category-card-overlay"></div>
+            <div class="category-card-content">
+              <h3 class="typo-category-name">Linen</h3>
+              <p class="typo-category-count">216 Items</p>
+            </div>
+          </a>
+
+          <!-- Card 3: Shorts -->
+          <a href="#new-arrivals" class="category-card">
+            <img src="./assets/images/cat-shorts.jpg" alt="Shorts collection" loading="lazy" />
+            <div class="category-card-overlay"></div>
+            <div class="category-card-content">
+              <h3 class="typo-category-name">Shorts</h3>
+              <p class="typo-category-count">89 Items</p>
+            </div>
+          </a>
+
+          <!-- Card 4: Cotton Pant -->
+          <a href="#new-arrivals" class="category-card">
+            <img src="./assets/images/cat-cotton.jpg" alt="Cotton Pant collection" loading="lazy" />
+            <div class="category-card-overlay"></div>
+            <div class="category-card-content">
+              <h3 class="typo-category-name">Cotton Pant</h3>
+              <p class="typo-category-count">62 Items</p>
+            </div>
+          </a>
+
+          <!-- Card 5: Armani -->
+          <a href="#new-arrivals" class="category-card">
+            <img src="./assets/images/cat-armani.jpg" alt="Armani trousers collection" loading="lazy" />
+            <div class="category-card-overlay"></div>
+            <div class="category-card-content">
+              <h3 class="typo-category-name">Armani</h3>
+              <p class="typo-category-count">145 Items</p>
+            </div>
+          </a>
+
+          <!-- Card 6: Formal -->
+          <a href="#new-arrivals" class="category-card">
+            <img src="./assets/images/cat-formal.jpg" alt="Formal trousers collection" loading="lazy" />
+            <div class="category-card-overlay"></div>
+            <div class="category-card-content">
+              <h3 class="typo-category-name">Formal</h3>
+              <p class="typo-category-count">94 Items</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         NEW ARRIVALS SECTION
+         ====================================================================== -->
+    <section id="new-arrivals" class="section-arrivals">
+      <div class="site-container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <h2 class="typo-section-title">New Arrivals</h2>
+          <a href="#new-arrivals" class="typo-action-link action-arrow-link">
+            <span>View All</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- 4-Column Product Grid -->
+        <div class="product-grid reveal">
+          <!-- Product Card 1 -->
+          <article class="product-card">
+            <a href="./product.html?code=KLC13" class="product-image-wrap" aria-label="View Straight Fit Jeans details">
+              <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
+            </a>
+            <div class="product-body">
+              <p class="typo-product-brand">Cross Country</p>
+              <h3 class="typo-product-title product-title-gap"><a href="./product.html?code=KLC13"
+                  class="hover:underline">Straight Fit</a></h3>
+
+              <div class="product-specs">
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Fabric</span>
+                  <span class="typo-spec-value">Non Lycra</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Size Ratio</span>
+                  <span class="typo-spec-value">28-36 (Set of 5)</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">MOQ</span>
+                  <span class="typo-spec-value">1 Sets = 5 Pcs</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Code</span>
+                  <span class="typo-spec-value">KLC13</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Colors</span>
+                  <span class="typo-spec-value">5 colors</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Rating</span>
+                  <div class="rating-wrap">
+                    <span class="star-rating" aria-label="5 out of 5 stars">
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                    </span>
+                    <span class="rating-score">5.0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-footer">
+                <p class="typo-product-price-note product-price-gap">Wholesale Price on Enquiry</p>
+                <a href="https://wa.me/918590853704?text=Hi%20Denim%20Store%20Kochi%2C%20I%20would%20like%20to%20enquire%20about%20Straight%20Fit%20Jeans%20(Code%3A%20KLC13)."
+                  target="_blank" rel="noopener noreferrer" class="whatsapp-cta-btn">
+                  <span class="whatsapp-cta-label typo-whatsapp-cta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12.04 2a9.96 9.96 0 0 0-8.52 15.16L2 22l4.98-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.95.78.79-2.88-.2-.3a8.25 8.25 0 1 1 6.86 3.73Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+                    </svg>
+                    <span>Click to Enquire on WhatsApp</span>
+                  </span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 2 -->
+          <article class="product-card">
+            <a href="./product.html?code=KLC13" class="product-image-wrap" aria-label="View Straight Fit Jeans details">
+              <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
+            </a>
+            <div class="product-body">
+              <p class="typo-product-brand">Cross Country</p>
+              <h3 class="typo-product-title product-title-gap"><a href="./product.html?code=KLC13"
+                  class="hover:underline">Straight Fit</a></h3>
+
+              <div class="product-specs">
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Fabric</span>
+                  <span class="typo-spec-value">Non Lycra</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Size Ratio</span>
+                  <span class="typo-spec-value">28-36 (Set of 5)</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">MOQ</span>
+                  <span class="typo-spec-value">1 Sets = 5 Pcs</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Code</span>
+                  <span class="typo-spec-value">KLC13</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Colors</span>
+                  <span class="typo-spec-value">5 colors</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Rating</span>
+                  <div class="rating-wrap">
+                    <span class="star-rating" aria-label="5 out of 5 stars">
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                    </span>
+                    <span class="rating-score">5.0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-footer">
+                <p class="typo-product-price-note product-price-gap">Wholesale Price on Enquiry</p>
+                <a href="https://wa.me/918590853704?text=Hi%20Denim%20Store%20Kochi%2C%20I%20would%20like%20to%20enquire%20about%20Straight%20Fit%20Jeans%20(Code%3A%20KLC13)."
+                  target="_blank" rel="noopener noreferrer" class="whatsapp-cta-btn">
+                  <span class="whatsapp-cta-label typo-whatsapp-cta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12.04 2a9.96 9.96 0 0 0-8.52 15.16L2 22l4.98-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.95.78.79-2.88-.2-.3a8.25 8.25 0 1 1 6.86 3.73Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+                    </svg>
+                    <span>Click to Enquire on WhatsApp</span>
+                  </span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 3 -->
+          <article class="product-card">
+            <a href="./product.html?code=KLC13" class="product-image-wrap" aria-label="View Straight Fit Jeans details">
+              <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
+            </a>
+            <div class="product-body">
+              <p class="typo-product-brand">Cross Country</p>
+              <h3 class="typo-product-title product-title-gap"><a href="./product.html?code=KLC13"
+                  class="hover:underline">Straight Fit</a></h3>
+
+              <div class="product-specs">
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Fabric</span>
+                  <span class="typo-spec-value">Non Lycra</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Size Ratio</span>
+                  <span class="typo-spec-value">28-36 (Set of 5)</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">MOQ</span>
+                  <span class="typo-spec-value">1 Sets = 5 Pcs</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Code</span>
+                  <span class="typo-spec-value">KLC13</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Colors</span>
+                  <span class="typo-spec-value">5 colors</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Rating</span>
+                  <div class="rating-wrap">
+                    <span class="star-rating" aria-label="5 out of 5 stars">
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                    </span>
+                    <span class="rating-score">5.0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-footer">
+                <p class="typo-product-price-note product-price-gap">Wholesale Price on Enquiry</p>
+                <a href="https://wa.me/918590853704?text=Hi%20Denim%20Store%20Kochi%2C%20I%20would%20like%20to%20enquire%20about%20Straight%20Fit%20Jeans%20(Code%3A%20KLC13)."
+                  target="_blank" rel="noopener noreferrer" class="whatsapp-cta-btn">
+                  <span class="whatsapp-cta-label typo-whatsapp-cta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12.04 2a9.96 9.96 0 0 0-8.52 15.16L2 22l4.98-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.95.78.79-2.88-.2-.3a8.25 8.25 0 1 1 6.86 3.73Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+                    </svg>
+                    <span>Click to Enquire on WhatsApp</span>
+                  </span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 4 -->
+          <article class="product-card">
+            <a href="./product.html?code=KLC13" class="product-image-wrap" aria-label="View Straight Fit Jeans details">
+              <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
+            </a>
+            <div class="product-body">
+              <p class="typo-product-brand">Cross Country</p>
+              <h3 class="typo-product-title product-title-gap"><a href="./product.html?code=KLC13"
+                  class="hover:underline">Straight Fit</a></h3>
+
+              <div class="product-specs">
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Fabric</span>
+                  <span class="typo-spec-value">Non Lycra</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Size Ratio</span>
+                  <span class="typo-spec-value">28-36 (Set of 5)</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">MOQ</span>
+                  <span class="typo-spec-value">1 Sets = 5 Pcs</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Code</span>
+                  <span class="typo-spec-value">KLC13</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Colors</span>
+                  <span class="typo-spec-value">5 colors</span>
+                </div>
+                <div class="product-spec-row">
+                  <span class="typo-spec-label">Rating</span>
+                  <div class="rating-wrap">
+                    <span class="star-rating" aria-label="5 out of 5 stars">
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                      <svg viewBox="0 0 20 20">
+                        <path d="M10 1.5l2.47 5 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />
+                      </svg>
+                    </span>
+                    <span class="rating-score">5.0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-footer">
+                <p class="typo-product-price-note product-price-gap">Wholesale Price on Enquiry</p>
+                <a href="https://wa.me/918590853704?text=Hi%20Denim%20Store%20Kochi%2C%20I%20would%20like%20to%20enquire%20about%20Straight%20Fit%20Jeans%20(Code%3A%20KLC13)."
+                  target="_blank" rel="noopener noreferrer" class="whatsapp-cta-btn">
+                  <span class="whatsapp-cta-label typo-whatsapp-cta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12.04 2a9.96 9.96 0 0 0-8.52 15.16L2 22l4.98-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.95.78.79-2.88-.2-.3a8.25 8.25 0 1 1 6.86 3.73Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+                    </svg>
+                    <span>Click to Enquire on WhatsApp</span>
+                  </span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         WHOLESALE ENQUIRY SECTION
+         ====================================================================== -->
+    <section id="enquiry" class="enquiry-section">
+      <div class="enquiry-inner reveal">
+        <p class="typo-eyebrow" style="color: #8c8c90; margin-bottom: 0.75rem;">Wholesale Enquiry</p>
+        <h2 class="typo-newsletter-title" style="margin-bottom: 1rem;">Start Your <em>Enquiry.</em></h2>
+        <p class="typo-subtitle" style="color: #9a9a9e; margin-bottom: 2.25rem;">
+          Bulk orders, latest catalogue, or factory-direct rates —<br class="hidden sm:inline" />
+          send your details to connect instantly on WhatsApp.
+        </p>
+
+        <form id="enquiryForm" class="enquiry-form" novalidate>
+          <div class="enquiry-grid">
+            <input
+              id="enquiryName"
+              type="text"
+              placeholder="Your Name / Shop Name"
+              required
+              aria-label="Your Name or Shop Name"
+              class="enquiry-input"
+            />
+            <input
+              id="enquiryPhone"
+              type="tel"
+              placeholder="WhatsApp / Phone Number"
+              required
+              aria-label="WhatsApp or Phone Number"
+              class="enquiry-input"
+            />
+          </div>
+
+          <div class="enquiry-grid">
+            <input
+              id="enquiryCity"
+              type="text"
+              placeholder="City / State"
+              aria-label="City or State"
+              class="enquiry-input"
+            />
+            <select id="enquiryCategory" aria-label="Product Category" class="enquiry-input enquiry-select">
+              <option value="All Wholesale Categories">All Wholesale Categories</option>
+              <option value="Jeans (Straight Fit)">Jeans (Straight Fit)</option>
+              <option value="Linen Collection">Linen Collection</option>
+              <option value="Shorts">Shorts</option>
+              <option value="Cotton Pant">Cotton Pant</option>
+              <option value="Armani Trouser">Armani Trouser</option>
+              <option value="Formal Wear">Formal Wear</option>
+            </select>
+          </div>
+
+          <input
+            id="enquiryMessage"
+            type="text"
+            placeholder="Requirement or set quantity (optional)"
+            aria-label="Requirement or set quantity"
+            class="enquiry-input"
+          />
+
+          <button type="submit" class="enquiry-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12.04 2a9.96 9.96 0 0 0-8.52 15.16L2 22l4.98-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.95.78.79-2.88-.2-.3a8.25 8.25 0 1 1 6.86 3.73Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+            </svg>
+            <span>Send Enquiry on WhatsApp</span>
+          </button>
+        </form>
+
+        <p id="enquiryStatus" class="typo-micro-note" style="margin-top: 1.125rem;">
+          Fast response from our Kochi wholesale desk.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SHOWROOM LOCATION SECTION
+         ====================================================================== -->
+    <section id="location" class="location-section">
+      <div class="site-container">
+        <div class="location-grid reveal">
+          <!-- Left: Showroom Address & Directions -->
+          <div class="location-info">
+            <p class="typo-eyebrow section-eyebrow">Visit Our Showroom</p>
+            <h2 class="typo-section-title">Kochi Wholesale Showroom</h2>
+
+            <div class="location-address-card">
+              <div class="location-address-row">
+                <span class="location-pin-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <address class="location-address-text">
+                  <strong>Denim Store Kochi - Wholesale Showroom</strong><br />
+                  Colombo Junction, Market Rd, near Masjid Noor,<br />
+                  Marine Drive, Kochi, Ernakulam, Keralam 682011
+                </address>
+              </div>
+            </div>
+
+            <div class="location-meta-list">
+              <div class="location-meta-item">
+                <span class="location-meta-key">Landmark</span>
+                <span class="location-meta-val">Near Masjid Noor, Colombo Junction</span>
+              </div>
+              <div class="location-meta-item">
+                <span class="location-meta-key">District</span>
+                <span class="location-meta-val">Marine Drive, Ernakulam</span>
+              </div>
+              <div class="location-meta-item">
+                <span class="location-meta-key">PIN Code</span>
+                <span class="location-meta-val">682011, Keralam</span>
+              </div>
+              <div class="location-meta-item">
+                <span class="location-meta-key">WhatsApp / Call</span>
+                <a href="https://wa.me/918590853704" target="_blank" rel="noopener noreferrer" class="location-meta-val" style="color: var(--color-whatsapp);">+91 85908 53704</a>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Denim+Store+Kochi+Wholesale+Showroom,+Colombo+Junction,+Market+Rd,+near+Masjid+Noor,+Marine+Drive,+Kochi,+Ernakulam,+Kerala+682011"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="location-btn-primary"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                <span>Get Directions</span>
+              </a>
+
+              <button id="copyAddressBtn" type="button" class="location-btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copyAddressText">Copy Address</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Google Map -->
+          <div class="location-map-wrap">
+            <iframe
+              title="Denim Store Kochi - Wholesale Showroom Location Map"
+              class="location-map-frame"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Denim%20Store%20Kochi%20Wholesale%20Showroom%2C%20Colombo%20Junction%2C%20Market%20Rd%2C%20near%20Masjid%20Noor%2C%20Marine%20Drive%2C%20Kochi%2C%20Ernakulam%2C%20Kerala%20682011&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="site-container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="#home" style="display: inline-block; margin-bottom: 1.25rem;">
+            <img src="./assets/images/logo.svg" alt="Denim Store Kochi" class="footer-logo-img" />
+          </a>
+          <p class="typo-footer-desc" style="margin-bottom: 1rem;">
+            Premium fashion crafted for the modern wardrobe. Timeless pieces, exceptional quality.
+          </p>
+          <a href="#location" class="footer-location-link" style="margin-bottom: 0.65rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Colombo Junction, Market Rd, Marine Drive, Kochi 682011</span>
+          </a>
+          <a href="https://wa.me/918590853704" target="_blank" rel="noopener noreferrer" class="footer-location-link" style="margin-bottom: 1.35rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+            </svg>
+            <span>+91 85908 53704</span>
+          </a>
+          <div class="social-row">
+            <a href="#" class="social-circle typo-social-badge" aria-label="Instagram">IG</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="Twitter">TW</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="TikTok">TK</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <!-- Company Links -->
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Company</h3>
+          <ul class="footer-links-list">
+            <li><a href="#" class="typo-footer-link footer-link">About Us</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Careers</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Press</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Sustainability</a></li>
+            <li><a href="#location" class="typo-footer-link footer-link">Stores</a></li>
+          </ul>
+        </div>
+
+        <!-- Collections Links -->
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Collections</h3>
+          <ul class="footer-links-list">
+            <li><a href="#categories" class="typo-footer-link footer-link">Men</a></li>
+            <li><a href="#categories" class="typo-footer-link footer-link">Women</a></li>
+            <li><a href="#categories" class="typo-footer-link footer-link">Streetwear</a></li>
+            <li><a href="#categories" class="typo-footer-link footer-link">Shoes</a></li>
+            <li><a href="#categories" class="typo-footer-link footer-link">Accessories</a></li>
+          </ul>
+        </div>
+
+        <!-- Support Links -->
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Support</h3>
+          <ul class="footer-links-list">
+            <li><a href="#" class="typo-footer-link footer-link">FAQ</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Shipping</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Returns</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Size Guide</a></li>
+            <li><a href="#location" class="typo-footer-link footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Policies Links -->
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Policies</h3>
+          <ul class="footer-links-list">
+            <li><a href="#" class="typo-footer-link footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Terms of Service</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript -->
+  <script src="./js/main.js"></script>
+</body>
+
+</html>

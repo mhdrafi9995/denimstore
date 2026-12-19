@@ -1,0 +1,59 @@
+/* ==========================================================================
+   DESIGN TOKENS / CSS VARIABLES
+   Centralized color palette, spacing, radii, shadows, and transitions
+   for Denim Store Kochi.
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent Colors */
+  --color-primary: #111111;
+  --color-accent-terracotta: #c8521a;
+  --color-accent-terracotta-hover: #b24614;
+  --color-accent-slider: #b8866b;
+  --color-whatsapp: #189a48;
+  --color-whatsapp-hover: #137d3a;
+  --color-whatsapp-bg: #f3faf5;
+  --color-whatsapp-bg-hover: #e6f6eb;
+  --color-whatsapp-border: #e1f2e6;
+  --color-star: #f5b52e;
+
+  /* Neutrals */
+  --color-bg-white: #ffffff;
+  --color-bg-dark: #111111;
+  --color-bg-input-dark: #222222;
+  --color-bg-surface: #f8f8f8;
+  --color-bg-pill: #f3f4f6;
+  --color-border-light: #ebebeb;
+  --color-border-subtle: #f2f2f2;
+  --color-border-dark: rgba(255, 255, 255, 0.08);
+
+  /* Text Colors */
+  --color-text-primary: #111111;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #8a8a8e;
+  --color-text-subtle: #9ca3af;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: #9a9a9e;
+  --color-text-inverse-subtle: #666666;
+
+  /* Hero Slate Fallback Gradient */
+  --color-hero-top: #374f5f;
+  --color-hero-mid: #537082;
+  --color-hero-bottom: #8ba2b0;
+
+  /* Layout & Radii */
+  --container-max: 1240px;
+  --header-height: 76px;
+  --radius-card: 14px;
+  --radius-button: 9999px;
+  --radius-cta: 8px;
+
+  /* Shadows */
+  --shadow-card-hover: 0 14px 32px rgba(17, 17, 17, 0.08);
+  --shadow-category-hover: 0 12px 28px rgba(17, 17, 17, 0.16);
+  --shadow-header-scroll: 0 2px 16px rgba(0, 0, 0, 0.05);
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
