@@ -309,6 +309,9 @@ ul {
   display: flex;
   align-items: stretch;
   overflow: hidden;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
   background: linear-gradient(
     180deg,
     var(--color-hero-top) 0%,
@@ -330,7 +333,7 @@ ul {
   height: 100%;
   object-fit: cover;
   object-position: right center;
-  transition: opacity 450ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 450ms ease, object-position 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-overlay {
@@ -352,8 +355,14 @@ ul {
   flex-direction: column;
   justify-content: space-between;
   padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
+  padding-bottom: 4.25rem;
   width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hero-inner {
+    padding-bottom: 3.5rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -446,38 +455,59 @@ ul {
   transform: translateY(-2px);
 }
 
-/* Vertical Slider Pagination Dots */
+.hero-heading-wrap h1 {
+  transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slider Pagination Dots (horizontal on mobile, vertical on desktop) */
 .hero-dots {
-  display: none;
-  flex-direction: column;
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 0.625rem;
+  justify-content: center;
+  gap: 0.55rem;
   position: absolute;
-  right: 1.5rem;
-  top: 50%;
-  transform: translateY(-50%);
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
   z-index: 20;
 }
 
-@media (min-width: 640px) {
-  .hero-dots {
-    display: flex;
-  }
-}
-
 .hero-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.65);
   transition: all var(--transition-smooth);
   cursor: pointer;
 }
 
 .hero-dot.is-active {
-  width: 5px;
-  height: 24px;
+  width: 24px;
+  height: 6px;
   background-color: var(--color-accent-slider);
+}
+
+@media (min-width: 640px) {
+  .hero-dots {
+    flex-direction: column;
+    left: auto;
+    right: 1.5rem;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 0.625rem;
+  }
+
+  .hero-dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .hero-dot.is-active {
+    width: 5px;
+    height: 24px;
+  }
 }
 
 /* ---------- Shared Section Spacing & Header ---------- */

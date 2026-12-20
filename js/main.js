@@ -63,54 +63,130 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* ---------- 4. Hero Slider Dots ---------- */
+  /* ---------- 4. Hero Slider (Dots + Mobile Swipe + Auto-Slide) ---------- */
   const heroSlides = [
     {
       title: "DENIM THAT<br>DEFINES YOUR<br>STYLE.",
-      image: "assets/images/hero-denim.jpg",
+      image: "./assets/images/hero-denim.jpg",
       position: "right center",
+      scale: "scale(1)",
     },
     {
       title: "CRAFTED FOR<br>EVERYDAY<br>COMFORT.",
-      image: "assets/images/hero-denim.jpg",
-      position: "82% 45%",
+      image: "./assets/images/hero-denim.jpg",
+      position: "86% 42%",
+      scale: "scale(1.06)",
     },
     {
       title: "WHOLESALE<br>QUALITY YOU<br>CAN TRUST.",
-      image: "assets/images/hero-denim.jpg",
-      position: "76% 55%",
+      image: "./assets/images/hero-denim.jpg",
+      position: "74% 62%",
+      scale: "scale(1.09)",
     },
   ];
 
+  const heroSection = document.getElementById("home");
   const heroTitle = document.getElementById("heroTitle");
   const heroImage = document.getElementById("heroImage");
   const heroDots = document.querySelectorAll(".hero-dot");
 
+  let activeSlide = 0;
   let heroTitleTimer = null;
+  let autoSlideTimer = null;
 
-  const setHeroSlide = (index) => {
-    const slide = heroSlides[index];
-    if (!slide) return;
+  const setHeroSlide = (index, direction = 1) => {
+    const total = heroSlides.length;
+    activeSlide = (index + total) % total;
+    const slide = heroSlides[activeSlide];
+
     if (heroTitle) {
       clearTimeout(heroTitleTimer);
       heroTitle.style.opacity = "0";
+      heroTitle.style.transform = `translateX(${direction * -14}px)`;
       heroTitleTimer = setTimeout(() => {
         heroTitle.innerHTML = slide.title;
-        heroTitle.style.opacity = "1";
+        heroTitle.style.transform = `translateX(${direction * 14}px)`;
+        requestAnimationFrame(() => {
+          heroTitle.style.opacity = "1";
+          heroTitle.style.transform = "translateX(0)";
+        });
       }, 180);
     }
+
     if (heroImage) {
       heroImage.style.objectPosition = slide.position;
+      heroImage.style.transform = slide.scale;
     }
+
     heroDots.forEach((dot, i) => {
-      dot.classList.toggle("is-active", i === index);
-      dot.setAttribute("aria-pressed", String(i === index));
+      dot.classList.toggle("is-active", i === activeSlide);
+      dot.setAttribute("aria-pressed", String(i === activeSlide));
     });
   };
 
+  const stopAutoSlide = () => {
+    if (autoSlideTimer) {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  };
+
+  const startAutoSlide = () => {
+    if (!heroSection || heroDots.length === 0) return;
+    stopAutoSlide();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    autoSlideTimer = setInterval(() => {
+      setHeroSlide(activeSlide + 1, 1);
+    }, 4500);
+  };
+
   heroDots.forEach((dot, index) => {
-    dot.addEventListener("click", () => setHeroSlide(index));
+    dot.addEventListener("click", () => {
+      const dir = index >= activeSlide ? 1 : -1;
+      setHeroSlide(index, dir);
+      startAutoSlide();
+    });
   });
+
+  /* Touch swipe support for mobile */
+  if (heroSection) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    heroSection.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+        stopAutoSlide();
+      },
+      { passive: true }
+    );
+
+    heroSection.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) setHeroSlide(activeSlide + 1, 1);
+          else setHeroSlide(activeSlide - 1, -1);
+        }
+        startAutoSlide();
+      },
+      { passive: true }
+    );
+
+    heroSection.addEventListener("mouseenter", stopAutoSlide);
+    heroSection.addEventListener("mouseleave", startAutoSlide);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAutoSlide();
+      else startAutoSlide();
+    });
+
+    startAutoSlide();
+  }
 
   /* ---------- 5. Wholesale Enquiry Form (WhatsApp) ---------- */
   const WHATSAPP_NUMBER = "918590853704";
