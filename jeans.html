@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Jeans Fits at Denim Store Kochi — Wideleg, Straight Fit, Baggy, and Normal Fit wholesale denim collections." />
+  <title>Jeans Fits — Denim Store Kochi</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg" />
+
+  <!-- Google Fonts (Playfair Display, Montserrat, Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS (Play CDN) + Separated Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./js/tailwind.config.js"></script>
+
+  <!-- Separated Stylesheets -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/typography.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/product.css" />
+  <link rel="stylesheet" href="./css/jeans.css" />
+</head>
+<body class="bg-white text-brand-dark antialiased">
+
+  <!-- ========================================================================
+       HEADER / NAVIGATION BAR
+       ======================================================================== -->
+  <header id="siteHeader" class="site-header sticky top-0 z-40 w-full">
+    <div class="site-container header-inner">
+      <a href="./index.html" class="header-logo-link" aria-label="Denim Store Kochi Home">
+        <img
+          src="./assets/images/logo.svg"
+          alt="Denim Store Kochi - Wholesale Company"
+          class="header-logo-img"
+        />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="./index.html#home" class="typo-nav nav-link">Home</a>
+        <a href="./index.html#new-arrivals" class="typo-nav nav-link">New Arrivals</a>
+        <a href="./index.html#categories" class="typo-nav nav-link is-active">Collections</a>
+        <a href="./index.html#location" class="typo-nav nav-link">Contact</a>
+        <a href="./index.html#enquiry" class="typo-nav nav-link">About</a>
+        <a href="./index.html#enquiry" class="typo-nav nav-link">Blog</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="searchOpenBtn" type="button" class="icon-btn" aria-label="Search products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+        </button>
+
+        <a href="./index.html#new-arrivals" class="icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" />
+          </svg>
+        </a>
+
+        <a href="./index.html#new-arrivals" class="icon-btn" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8h12l-1 12H7L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" class="icon-btn mobile-menu-toggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="mobileBackdrop" class="mobile-backdrop hidden"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-header">
+      <img src="./assets/images/logo.svg" alt="Denim Store Kochi" style="height: 40px; width: auto;" />
+      <button id="mobileDrawerClose" type="button" class="icon-btn" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="./index.html#home" class="typo-nav">Home</a>
+      <a href="./index.html#new-arrivals" class="typo-nav">New Arrivals</a>
+      <a href="./index.html#categories" class="typo-nav">Collections</a>
+      <a href="./index.html#location" class="typo-nav">Contact</a>
+      <a href="./index.html#enquiry" class="typo-nav">About</a>
+      <a href="./index.html#enquiry" class="typo-nav">Blog</a>
+    </nav>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div id="searchOverlay" class="search-overlay" aria-hidden="true">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="m20 20-3.8-3.8" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search wideleg, straight fit, baggy, normal fit..." class="search-input-field" />
+        <button id="searchCloseBtn" type="button" class="typo-action-link" style="color: #6b7280;">Esc</button>
+      </div>
+      <div class="search-tags">
+        <span class="typo-spec-label">Fits:</span>
+        <a href="./jeans.html?fit=wideleg" class="search-tag">Wideleg</a>
+        <a href="./jeans.html?fit=straight-fit" class="search-tag">Straight Fit</a>
+        <a href="./jeans.html?fit=baggy" class="search-tag">Baggy</a>
+        <a href="./jeans.html?fit=normal-fit" class="search-tag">Normal Fit</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         PAGE HEADER & BREADCRUMB
+         ====================================================================== -->
+    <section class="jeans-header-band">
+      <div class="site-container">
+        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span class="pdp-breadcrumb-sep">/</span>
+          <a href="./index.html#categories">Shop by Category</a>
+          <span class="pdp-breadcrumb-sep">/</span>
+          <span class="pdp-breadcrumb-current">Jeans</span>
+        </nav>
+
+        <div class="jeans-intro">
+          <p class="typo-eyebrow">Jeans Collection</p>
+          <h1 class="jeans-page-title">Explore <em>Jeans</em> Fits</h1>
+          <p class="jeans-page-sub">
+            Select a fit below — Wideleg, Straight Fit, Baggy, or Normal Fit — to view wholesale pants photos, specs, and direct WhatsApp enquiry.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4 SUB-CATEGORY FIT CARDS
+         ====================================================================== -->
+    <section class="jeans-fits-section" aria-label="Jeans fit categories">
+      <div class="site-container">
+        <div class="jeans-fits-grid">
+          <!-- Fit 1: Wideleg -->
+          <button type="button" class="fit-card" data-fit="wideleg" aria-pressed="false">
+            <img src="./assets/images/jeans-wideleg-grey.jpg" alt="Wideleg Jeans category" />
+            <div class="fit-card-overlay"></div>
+            <span class="fit-card-badge">Viewing</span>
+            <div class="fit-card-content">
+              <h2 class="fit-card-title">Wideleg</h2>
+              <p class="fit-card-sub">Relaxed wide-leg silhouette</p>
+              <div class="fit-card-meta">
+                <span>4 Styles</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Fit 2: Straight Fit -->
+          <button type="button" class="fit-card" data-fit="straight-fit" aria-pressed="false">
+            <img src="./assets/images/cat-jeans.jpg" alt="Straight Fit Jeans category" />
+            <div class="fit-card-overlay"></div>
+            <span class="fit-card-badge">Viewing</span>
+            <div class="fit-card-content">
+              <h2 class="fit-card-title">Straight Fit</h2>
+              <p class="fit-card-sub">Classic even-cut denim</p>
+              <div class="fit-card-meta">
+                <span>4 Styles</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Fit 3: Baggy -->
+          <button type="button" class="fit-card" data-fit="baggy" aria-pressed="false">
+            <img src="./assets/images/jeans-baggy-blue.jpg" alt="Baggy Jeans category" />
+            <div class="fit-card-overlay"></div>
+            <span class="fit-card-badge">Viewing</span>
+            <div class="fit-card-content">
+              <h2 class="fit-card-title">Baggy</h2>
+              <p class="fit-card-sub">Loose streetwear drape</p>
+              <div class="fit-card-meta">
+                <span>4 Styles</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Fit 4: Normal Fit -->
+          <button type="button" class="fit-card" data-fit="normal-fit" aria-pressed="false">
+            <img src="./assets/images/jeans-normal-blue.jpg" alt="Normal Fit Jeans category" />
+            <div class="fit-card-overlay"></div>
+            <span class="fit-card-badge">Viewing</span>
+            <div class="fit-card-content">
+              <h2 class="fit-card-title">Normal Fit</h2>
+              <p class="fit-card-sub">Regular everyday comfort</p>
+              <div class="fit-card-meta">
+                <span>4 Styles</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PANTS IMAGE GALLERY (DYNAMIC BY SELECTED FIT)
+         ====================================================================== -->
+    <section id="pantsShowcase" class="jeans-showcase-section">
+      <div class="site-container">
+        <div class="jeans-toolbar">
+          <div>
+            <p class="typo-eyebrow section-eyebrow">Pants Gallery</p>
+            <h2 id="showcaseTitle" class="typo-section-title">All Jeans Fits</h2>
+            <p id="showcaseCount" class="jeans-count-note">16 Wholesale Styles</p>
+          </div>
+
+          <div class="fit-pills" role="group" aria-label="Filter jeans by fit">
+            <button type="button" class="fit-pill is-active" data-fit="all" aria-pressed="true">All Fits</button>
+            <button type="button" class="fit-pill" data-fit="wideleg" aria-pressed="false">Wideleg</button>
+            <button type="button" class="fit-pill" data-fit="straight-fit" aria-pressed="false">Straight Fit</button>
+            <button type="button" class="fit-pill" data-fit="baggy" aria-pressed="false">Baggy</button>
+            <button type="button" class="fit-pill" data-fit="normal-fit" aria-pressed="false">Normal Fit</button>
+          </div>
+        </div>
+
+        <div id="jeansPantsGrid" class="jeans-pants-grid">
+          <!-- Populated dynamically by js/jeans.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Zoom Lightbox -->
+  <div id="jeansLightbox" class="pdp-lightbox" aria-hidden="true" role="dialog" aria-label="Zoomed pant photo">
+    <button id="jeansLightboxClose" type="button" class="pdp-lightbox-close" aria-label="Close zoom">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <img id="jeansLightboxImg" src="./assets/images/cat-jeans.jpg" alt="Zoomed pant photo" class="pdp-lightbox-img" />
+  </div>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="site-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" style="display: inline-block; margin-bottom: 1.25rem;">
+            <img src="./assets/images/logo.svg" alt="Denim Store Kochi" class="footer-logo-img" />
+          </a>
+          <p class="typo-footer-desc" style="margin-bottom: 1rem;">
+            Premium fashion crafted for the modern wardrobe. Timeless pieces, exceptional quality.
+          </p>
+          <a href="./index.html#location" class="footer-location-link" style="margin-bottom: 0.65rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Colombo Junction, Market Rd, Marine Drive, Kochi 682011</span>
+          </a>
+          <a href="https://wa.me/918590853704" target="_blank" rel="noopener noreferrer" class="footer-location-link" style="margin-bottom: 1.35rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+            </svg>
+            <span>+91 85908 53704</span>
+          </a>
+          <div class="social-row">
+            <a href="#" class="social-circle typo-social-badge" aria-label="Instagram">IG</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="Twitter">TW</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="TikTok">TK</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Company</h3>
+          <ul class="footer-links-list">
+            <li><a href="./index.html" class="typo-footer-link footer-link">About Us</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Careers</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Press</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Sustainability</a></li>
+            <li><a href="./index.html#location" class="typo-footer-link footer-link">Stores</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Collections</h3>
+          <ul class="footer-links-list">
+            <li><a href="./jeans.html" class="typo-footer-link footer-link">Jeans</a></li>
+            <li><a href="./index.html#categories" class="typo-footer-link footer-link">Linen</a></li>
+            <li><a href="./index.html#categories" class="typo-footer-link footer-link">Shorts</a></li>
+            <li><a href="./index.html#categories" class="typo-footer-link footer-link">Cotton Pant</a></li>
+            <li><a href="./index.html#categories" class="typo-footer-link footer-link">Armani</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Support</h3>
+          <ul class="footer-links-list">
+            <li><a href="#" class="typo-footer-link footer-link">FAQ</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Shipping</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Returns</a></li>
+            <li><a href="./product.html" class="typo-footer-link footer-link">Size Guide</a></li>
+            <li><a href="./index.html#location" class="typo-footer-link footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Policies</h3>
+          <ul class="footer-links-list">
+            <li><a href="#" class="typo-footer-link footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Terms of Service</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared JS + Jeans Fit Switcher JS -->
+  <script src="./js/main.js"></script>
+  <script src="./js/jeans.js"></script>
+</body>
+</html>

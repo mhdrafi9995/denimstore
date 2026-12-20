@@ -7,6 +7,7 @@ A clean, responsive wholesale menswear storefront built with **HTML5**, **Tailwi
 ```text
 denimstorekochi web/
 ├── index.html                  # Main storefront HTML page
+├── jeans.html                  # Jeans fits page (Wideleg, Straight Fit, Baggy, Normal Fit)
 ├── product.html                # Product details page (5 photos + WhatsApp enquiry)
 ├── assets/
 │   └── images/
