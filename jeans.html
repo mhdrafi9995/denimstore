@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/product.css" />
   <link rel="stylesheet" href="./css/jeans.css" />
+  <link rel="stylesheet" href="./css/favorites.css" />
 </head>
 <body class="bg-white text-brand-dark antialiased">
 
@@ -58,10 +59,11 @@
           </svg>
         </button>
 
-        <a href="./index.html#new-arrivals" class="icon-btn" aria-label="Wishlist">
+        <a href="./favorites.html" class="icon-btn fav-nav-link" aria-label="Favorites">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" />
           </svg>
+          <span class="fav-nav-badge" aria-hidden="true">0</span>
         </a>
 
         <a href="./index.html#new-arrivals" class="icon-btn" aria-label="Shopping bag">
@@ -97,6 +99,7 @@
       <a href="./index.html#home" class="typo-nav">Home</a>
       <a href="./index.html#new-arrivals" class="typo-nav">New Arrivals</a>
       <a href="./index.html#categories" class="typo-nav">Collections</a>
+      <a href="./favorites.html" class="typo-nav">Favorites</a>
       <a href="./index.html#location" class="typo-nav">Contact</a>
       <a href="./index.html#enquiry" class="typo-nav">About</a>
       <a href="./index.html#enquiry" class="typo-nav">Blog</a>
@@ -344,6 +347,8 @@
 
   <!-- Shared JS + Jeans Fit Switcher JS -->
   <script src="./js/main.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/favorites.js"></script>
   <script src="./js/jeans.js"></script>
 </body>
 </html>

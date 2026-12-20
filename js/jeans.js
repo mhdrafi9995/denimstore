@@ -302,12 +302,35 @@ document.addEventListener("DOMContentLoaded", () => {
               <path d="m20 20-3.5-3.5M11 8v6M8 11h6" />
             </svg>
           </button>
+          <button
+            type="button"
+            class="fav-toggle-btn fav-below-zoom"
+            data-fav-btn
+            data-fav-id="jeans-${item.code.toLowerCase()}"
+            data-fav-brand="${item.brand}"
+            data-fav-name="${item.name}"
+            data-fav-code="${item.code}"
+            data-fav-fit="${item.fitLabel}"
+            data-fav-fabric="${item.fabric}"
+            data-fav-ratio="${item.ratio}"
+            data-fav-moq="${item.moq}"
+            data-fav-colors="${item.colors}"
+            data-fav-image="${item.image}"
+            data-fav-url="./product.html?code=${encodeURIComponent(item.code)}"
+            aria-label="Add ${item.name} to Favorites"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" /></svg>
+          </button>
           <a href="./product.html?code=${encodeURIComponent(item.code)}" aria-label="View ${item.name} details" style="display:block;width:100%;height:100%;">
             <img src="${item.image}" alt="${item.name} — ${item.fitLabel}" loading="lazy" />
           </a>
         </div>
         <div class="product-body">
-          <p class="typo-product-brand">${item.brand}</p>
+          <div class="brand-logo-row">
+            <img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-sm" />
+            <p class="typo-product-brand">${item.brand}</p>
+          </div>
           <h3 class="typo-product-title product-title-gap">
             <a href="./product.html?code=${encodeURIComponent(item.code)}" class="hover:underline">${item.name}</a>
           </h3>
@@ -396,6 +419,7 @@ document.addEventListener("DOMContentLoaded", () => {
             openLightbox(btn.dataset.zoomSrc, btn.dataset.zoomAlt);
           });
         });
+        window.DSFavorites?.syncButtons();
         pantsGrid.classList.remove("is-switching");
       }, 160);
     }

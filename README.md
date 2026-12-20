@@ -9,6 +9,7 @@ denimstorekochi web/
 ├── index.html                  # Main storefront HTML page
 ├── jeans.html                  # Jeans fits page (Wideleg, Straight Fit, Baggy, Normal Fit)
 ├── product.html                # Product details page (5 photos + WhatsApp enquiry)
+├── favorites.html              # Saved favorites / wishlist page with bulk WhatsApp enquiry
 ├── assets/
 │   └── images/
 │       ├── logo.svg            # Crisp vector brand logo

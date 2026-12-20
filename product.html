@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="./css/typography.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/product.css" />
+  <link rel="stylesheet" href="./css/favorites.css" />
 </head>
 <body class="bg-white text-brand-dark antialiased">
 
@@ -57,10 +58,11 @@
           </svg>
         </button>
 
-        <a href="./index.html#new-arrivals" class="icon-btn" aria-label="Wishlist">
+        <a href="./favorites.html" class="icon-btn fav-nav-link" aria-label="Favorites">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" />
           </svg>
+          <span class="fav-nav-badge" aria-hidden="true">0</span>
         </a>
 
         <a href="./index.html#new-arrivals" class="icon-btn" aria-label="Shopping bag">
@@ -96,6 +98,7 @@
       <a href="./index.html#home" class="typo-nav">Home</a>
       <a href="./index.html#new-arrivals" class="typo-nav">New Arrivals</a>
       <a href="./index.html#categories" class="typo-nav">Collections</a>
+      <a href="./favorites.html" class="typo-nav">Favorites</a>
       <a href="./index.html#location" class="typo-nav">Contact</a>
       <a href="./index.html#enquiry" class="typo-nav">About</a>
       <a href="./index.html#enquiry" class="typo-nav">Blog</a>
@@ -207,7 +210,10 @@
           <!-- RIGHT: Simple Premium Info & WhatsApp Enquiry -->
           <div class="pdp-info">
             <div class="pdp-meta-top">
-              <p class="typo-product-brand">Cross Country</p>
+              <div class="brand-logo-row">
+                <img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-pdp" />
+                <p class="typo-product-brand">Cross Country</p>
+              </div>
               <span class="pdp-stock-pill">
                 <span class="pdp-stock-dot"></span>
                 <span>In Stock • Wholesale</span>
@@ -334,6 +340,27 @@
               </a>
             </div>
 
+            <!-- Save to Favorites Button -->
+            <button
+              type="button"
+              class="pdp-fav-btn"
+              data-fav-btn
+              data-fav-id="na-klc13-1"
+              data-fav-brand="Cross Country"
+              data-fav-name="Straight Fit Jeans"
+              data-fav-code="KLC13"
+              data-fav-fabric="Non Lycra"
+              data-fav-ratio="28-36 (Set of 5)"
+              data-fav-moq="1 Set = 5 Pcs"
+              data-fav-colors="5 Shades"
+              data-fav-image="./assets/images/cat-jeans.jpg"
+              data-fav-url="./product.html?code=KLC13"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" /></svg>
+              <span data-fav-label>Save to Favorites</span>
+            </button>
+
             <!-- Minimal Trust Info -->
             <div class="pdp-trust-list">
               <div class="pdp-trust-item">
@@ -459,7 +486,10 @@
               <img src="./assets/images/cat-cotton.jpg" alt="Cotton Chino Pant" loading="lazy" />
             </div>
             <div class="product-body">
-              <p class="typo-product-brand">Cross Country</p>
+              <div class="brand-logo-row">
+                <img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-sm" />
+                <p class="typo-product-brand">Cross Country</p>
+              </div>
               <h3 class="typo-product-title product-title-gap">Cotton Pant</h3>
               <p class="typo-product-price-note">Wholesale Price on Enquiry</p>
             </div>
@@ -603,6 +633,8 @@
 
   <!-- Main Shared JS + Product Details JS -->
   <script src="./js/main.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/favorites.js"></script>
   <script src="./js/product.js"></script>
 </body>
 </html>

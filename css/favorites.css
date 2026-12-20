@@ -1,0 +1,420 @@
+/* ==========================================================================
+   FAVORITES / WISHLIST STYLES
+   Header badge, floating card heart buttons, subtle toast notification,
+   Favorites page grid, bulk WhatsApp enquiry bar, and empty state.
+   ========================================================================== */
+
+/* ---------- Header Wishlist Heart & Badge ---------- */
+.fav-nav-link {
+  position: relative;
+}
+
+.fav-nav-badge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background-color: var(--color-accent-terracotta);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.fav-nav-badge.has-items {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fav-nav-link.is-current {
+  background-color: var(--color-bg-pill);
+  color: var(--color-accent-terracotta);
+}
+
+/* ---------- Floating Heart Toggle Button (on Product Cards) ---------- */
+.fav-toggle-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--color-text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  cursor: pointer;
+}
+
+.fav-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  transition: fill var(--transition-fast), transform var(--transition-fast);
+}
+
+.fav-toggle-btn:hover {
+  background-color: #ffffff;
+  transform: scale(1.08);
+}
+
+.fav-toggle-btn.is-favorited {
+  color: #dc2626;
+  background-color: #ffffff;
+}
+
+.fav-toggle-btn.is-favorited svg {
+  fill: #dc2626;
+  stroke: #dc2626;
+  animation: fav-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* On Jeans page where zoom button is also top-right */
+.fav-toggle-btn.fav-below-zoom {
+  top: 3.1rem;
+  width: 32px;
+  height: 32px;
+}
+
+.fav-toggle-btn.fav-below-zoom svg {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes fav-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Product Details Inline Save Button ---------- */
+.pdp-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid #e4e4e7;
+  background-color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+  width: 100%;
+  margin-top: 0.625rem;
+}
+
+.pdp-fav-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  flex-shrink: 0;
+}
+
+.pdp-fav-btn:hover {
+  background-color: #faf9f7;
+  border-color: #d4d4d8;
+}
+
+.pdp-fav-btn.is-favorited {
+  border-color: #fecaca;
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.pdp-fav-btn.is-favorited svg {
+  fill: #dc2626;
+  stroke: #dc2626;
+}
+
+/* ---------- Toast Notification ---------- */
+.fav-toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.78rem 1rem;
+  border-radius: 12px;
+  background-color: #141416;
+  color: #ffffff;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fav-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.fav-toast-link {
+  color: #fb923c;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fav-toast-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Favorites Page Layout ---------- */
+.fav-header-band {
+  padding-top: 1.5rem;
+  padding-bottom: 2.25rem;
+  background-color: var(--color-bg-white);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.fav-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .fav-toolbar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.fav-page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-top: 0.35rem;
+}
+
+.fav-page-title em {
+  font-style: italic;
+}
+
+.fav-subtitle {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: 0.45rem;
+}
+
+.fav-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.fav-clear-btn {
+  padding: 0.58rem 1.1rem;
+  border-radius: 9999px;
+  border: 1px solid #e4e4e7;
+  background-color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.fav-clear-btn:hover {
+  border-color: #fca5a5;
+  color: #dc2626;
+  background-color: #fef2f2;
+}
+
+/* Main Saved Grid Band */
+.fav-main-band {
+  padding: 3rem 0 5.5rem;
+  background-color: #faf9f7;
+  min-height: 52vh;
+}
+
+.fav-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .fav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .fav-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Bulk WhatsApp Enquiry Bar */
+.fav-bulk-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 16px;
+  background-color: var(--color-bg-dark);
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .fav-bulk-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.fav-bulk-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fav-bulk-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: #a1a1aa;
+  margin-top: 0.2rem;
+}
+
+.fav-bulk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.fav-bulk-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.fav-bulk-btn:hover {
+  background-color: var(--color-whatsapp-hover);
+  transform: translateY(-1.5px);
+}
+
+/* Empty State */
+.fav-empty {
+  max-width: 28rem;
+  margin: 2.5rem auto;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  background-color: #ffffff;
+  border: 1px solid #eceae4;
+  text-align: center;
+}
+
+.fav-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: #faf9f7;
+  border: 1px solid #eceae4;
+  color: #a1a1aa;
+  margin: 0 auto 1.25rem;
+}
+
+.fav-empty-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.fav-empty-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.fav-empty-sub {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.fav-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.fav-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: #71717a;
+  transition: color var(--transition-fast);
+}
+
+.fav-remove-btn:hover {
+  color: #dc2626;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fav-toggle-btn.is-favorited svg {
+    animation: none;
+  }
+}

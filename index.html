@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="./css/variables.css" />
   <link rel="stylesheet" href="./css/typography.css" />
   <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/favorites.css" />
 </head>
 
 <body class="bg-white text-brand-dark antialiased">
@@ -58,11 +59,12 @@
           </svg>
         </button>
 
-        <a href="#new-arrivals" class="icon-btn" aria-label="Wishlist">
+        <a href="./favorites.html" class="icon-btn fav-nav-link" aria-label="Favorites">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
             stroke-linejoin="round">
             <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" />
           </svg>
+          <span class="fav-nav-badge" aria-hidden="true">0</span>
         </a>
 
         <a href="#new-arrivals" class="icon-btn" aria-label="Shopping bag">
@@ -101,6 +103,7 @@
       <a href="#home" class="typo-nav">Home</a>
       <a href="#new-arrivals" class="typo-nav">New Arrivals</a>
       <a href="#categories" class="typo-nav">Collections</a>
+      <a href="./favorites.html" class="typo-nav">Favorites</a>
       <a href="#location" class="typo-nav">Contact</a>
       <a href="#enquiry" class="typo-nav">About</a>
       <a href="#enquiry" class="typo-nav">Blog</a>
@@ -273,11 +276,35 @@
         <div class="product-grid reveal">
           <!-- Product Card 1 -->
           <article class="product-card">
-            <a href="./product.html?code=KLC13" class="product-image-wrap" aria-label="View Straight Fit Jeans details">
-              <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
-            </a>
+            <div class="product-image-wrap">
+              <button
+                type="button"
+                class="fav-toggle-btn"
+                data-fav-btn
+                data-fav-id="na-klc13-1"
+                data-fav-brand="Cross Country"
+                data-fav-name="Straight Fit"
+                data-fav-code="KLC13"
+                data-fav-fabric="Non Lycra"
+                data-fav-ratio="28-36 (Set of 5)"
+                data-fav-moq="1 Set = 5 Pcs"
+                data-fav-colors="5 colors"
+                data-fav-image="./assets/images/cat-jeans.jpg"
+                data-fav-url="./product.html?code=KLC13"
+                aria-label="Add to Favorites"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" /></svg>
+              </button>
+              <a href="./product.html?code=KLC13" aria-label="View Straight Fit Jeans details" style="display:block;width:100%;height:100%;">
+                <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
+              </a>
+            </div>
             <div class="product-body">
-              <p class="typo-product-brand">Cross Country</p>
+              <div class="brand-logo-row">
+                <img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-sm" />
+                <p class="typo-product-brand">Cross Country</p>
+              </div>
               <h3 class="typo-product-title product-title-gap"><a href="./product.html?code=KLC13"
                   class="hover:underline">Straight Fit</a></h3>
 
@@ -349,11 +376,35 @@
 
           <!-- Product Card 2 -->
           <article class="product-card">
-            <a href="./product.html?code=KLC13" class="product-image-wrap" aria-label="View Straight Fit Jeans details">
-              <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
-            </a>
+            <div class="product-image-wrap">
+              <button
+                type="button"
+                class="fav-toggle-btn"
+                data-fav-btn
+                data-fav-id="na-klc13-2"
+                data-fav-brand="Cross Country"
+                data-fav-name="Straight Fit"
+                data-fav-code="KLC13"
+                data-fav-fabric="Non Lycra"
+                data-fav-ratio="28-36 (Set of 5)"
+                data-fav-moq="1 Set = 5 Pcs"
+                data-fav-colors="5 colors"
+                data-fav-image="./assets/images/cat-jeans.jpg"
+                data-fav-url="./product.html?code=KLC13"
+                aria-label="Add to Favorites"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" /></svg>
+              </button>
+              <a href="./product.html?code=KLC13" aria-label="View Straight Fit Jeans details" style="display:block;width:100%;height:100%;">
+                <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
+              </a>
+            </div>
             <div class="product-body">
-              <p class="typo-product-brand">Cross Country</p>
+              <div class="brand-logo-row">
+                <img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-sm" />
+                <p class="typo-product-brand">Cross Country</p>
+              </div>
               <h3 class="typo-product-title product-title-gap"><a href="./product.html?code=KLC13"
                   class="hover:underline">Straight Fit</a></h3>
 
@@ -425,11 +476,35 @@
 
           <!-- Product Card 3 -->
           <article class="product-card">
-            <a href="./product.html?code=KLC13" class="product-image-wrap" aria-label="View Straight Fit Jeans details">
-              <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
-            </a>
+            <div class="product-image-wrap">
+              <button
+                type="button"
+                class="fav-toggle-btn"
+                data-fav-btn
+                data-fav-id="na-klc13-3"
+                data-fav-brand="Cross Country"
+                data-fav-name="Straight Fit"
+                data-fav-code="KLC13"
+                data-fav-fabric="Non Lycra"
+                data-fav-ratio="28-36 (Set of 5)"
+                data-fav-moq="1 Set = 5 Pcs"
+                data-fav-colors="5 colors"
+                data-fav-image="./assets/images/cat-jeans.jpg"
+                data-fav-url="./product.html?code=KLC13"
+                aria-label="Add to Favorites"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" /></svg>
+              </button>
+              <a href="./product.html?code=KLC13" aria-label="View Straight Fit Jeans details" style="display:block;width:100%;height:100%;">
+                <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
+              </a>
+            </div>
             <div class="product-body">
-              <p class="typo-product-brand">Cross Country</p>
+              <div class="brand-logo-row">
+                <img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-sm" />
+                <p class="typo-product-brand">Cross Country</p>
+              </div>
               <h3 class="typo-product-title product-title-gap"><a href="./product.html?code=KLC13"
                   class="hover:underline">Straight Fit</a></h3>
 
@@ -501,11 +576,35 @@
 
           <!-- Product Card 4 -->
           <article class="product-card">
-            <a href="./product.html?code=KLC13" class="product-image-wrap" aria-label="View Straight Fit Jeans details">
-              <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
-            </a>
+            <div class="product-image-wrap">
+              <button
+                type="button"
+                class="fav-toggle-btn"
+                data-fav-btn
+                data-fav-id="na-klc13-4"
+                data-fav-brand="Cross Country"
+                data-fav-name="Straight Fit"
+                data-fav-code="KLC13"
+                data-fav-fabric="Non Lycra"
+                data-fav-ratio="28-36 (Set of 5)"
+                data-fav-moq="1 Set = 5 Pcs"
+                data-fav-colors="5 colors"
+                data-fav-image="./assets/images/cat-jeans.jpg"
+                data-fav-url="./product.html?code=KLC13"
+                aria-label="Add to Favorites"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" /></svg>
+              </button>
+              <a href="./product.html?code=KLC13" aria-label="View Straight Fit Jeans details" style="display:block;width:100%;height:100%;">
+                <img src="./assets/images/cat-jeans.jpg" alt="Cross Country Straight Fit Jeans - KLC13" loading="lazy" />
+              </a>
+            </div>
             <div class="product-body">
-              <p class="typo-product-brand">Cross Country</p>
+              <div class="brand-logo-row">
+                <img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-sm" />
+                <p class="typo-product-brand">Cross Country</p>
+              </div>
               <h3 class="typo-product-title product-title-gap"><a href="./product.html?code=KLC13"
                   class="hover:underline">Straight Fit</a></h3>
 
@@ -823,6 +922,8 @@
 
   <!-- Main JavaScript -->
   <script src="./js/main.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/favorites.js"></script>
 </body>
 
 </html>
