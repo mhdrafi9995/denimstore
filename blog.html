@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Denim Store Kochi Blog — Wholesale denim buying guides, fit comparisons, fabric insights, and menswear trends in Kerala." />
+  <title>Journal & Blog — Denim Store Kochi</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg" />
+
+  <!-- Google Fonts (Playfair Display, Montserrat, Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS (Play CDN) + Separated Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./js/tailwind.config.js"></script>
+
+  <!-- Separated Stylesheets -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/typography.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/product.css" />
+  <link rel="stylesheet" href="./css/favorites.css" />
+  <link rel="stylesheet" href="./css/blog.css" />
+</head>
+<body class="bg-white text-brand-dark antialiased">
+
+  <!-- ========================================================================
+       HEADER / NAVIGATION BAR
+       ======================================================================== -->
+  <header id="siteHeader" class="site-header sticky top-0 z-40 w-full">
+    <div class="site-container header-inner">
+      <a href="./index.html" class="header-logo-link" aria-label="Denim Store Kochi Home">
+        <img src="./assets/images/logo.svg" alt="Denim Store Kochi - Wholesale Company" class="header-logo-img" />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="./index.html#home" class="typo-nav nav-link">Home</a>
+        <a href="./index.html#new-arrivals" class="typo-nav nav-link">New Arrivals</a>
+        <a href="./index.html#categories" class="typo-nav nav-link">Collections</a>
+        <a href="./index.html#location" class="typo-nav nav-link">Contact</a>
+        <a href="./index.html#enquiry" class="typo-nav nav-link">About</a>
+        <a href="./blog.html" class="typo-nav nav-link is-active">Blog</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="searchOpenBtn" type="button" class="icon-btn" aria-label="Search products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+        </button>
+
+        <a href="./favorites.html" class="icon-btn fav-nav-link" aria-label="Favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" />
+          </svg>
+          <span class="fav-nav-badge" aria-hidden="true">0</span>
+        </a>
+
+        <a href="./index.html#new-arrivals" class="icon-btn" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8h12l-1 12H7L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" class="icon-btn mobile-menu-toggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="mobileBackdrop" class="mobile-backdrop hidden"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-header">
+      <img src="./assets/images/logo.svg" alt="Denim Store Kochi" style="height: 40px; width: auto;" />
+      <button id="mobileDrawerClose" type="button" class="icon-btn" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="./index.html#home" class="typo-nav">Home</a>
+      <a href="./index.html#new-arrivals" class="typo-nav">New Arrivals</a>
+      <a href="./index.html#categories" class="typo-nav">Collections</a>
+      <a href="./favorites.html" class="typo-nav">Favorites</a>
+      <a href="./index.html#location" class="typo-nav">Contact</a>
+      <a href="./blog.html" class="typo-nav">Blog</a>
+    </nav>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div id="searchOverlay" class="search-overlay" aria-hidden="true">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="m20 20-3.8-3.8" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search jeans, linen, straight fit, KLC13..." class="search-input-field" />
+        <button id="searchCloseBtn" type="button" class="typo-action-link" style="color: #6b7280;">Esc</button>
+      </div>
+      <div class="search-tags">
+        <span class="typo-spec-label">Popular:</span>
+        <a href="./jeans.html?fit=wideleg" class="search-tag">Wideleg</a>
+        <a href="./jeans.html?fit=straight-fit" class="search-tag">Straight Fit</a>
+        <a href="./jeans.html?fit=baggy" class="search-tag">Baggy</a>
+        <a href="./jeans.html?fit=normal-fit" class="search-tag">Normal Fit</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         BLOG HEADER & BREADCRUMB
+         ====================================================================== -->
+    <section class="blog-header-band">
+      <div class="site-container">
+        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span class="pdp-breadcrumb-sep">/</span>
+          <span class="pdp-breadcrumb-current">Blog</span>
+        </nav>
+
+        <div class="blog-intro">
+          <p class="typo-eyebrow">Editorial & Guides</p>
+          <h1 class="blog-page-title">The Denim <em>Journal.</em></h1>
+          <p class="blog-page-sub">
+            Fit comparisons, fabric quality notes, and wholesale buying insights from our Kochi showroom team.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED ARTICLE
+         ====================================================================== -->
+    <section class="blog-featured-section">
+      <div class="site-container">
+        <article class="blog-featured-card">
+          <div class="blog-featured-img-wrap">
+            <img src="./assets/images/hero-denim.jpg" alt="Top 4 Denim Fits Driving Kerala Wholesale Sales in 2026" />
+          </div>
+          <div class="blog-featured-body">
+            <span class="blog-tag">Store Trends • Featured</span>
+            <h2 class="blog-featured-title">Top 4 Denim Fits Driving Kerala Wholesale Sales in 2026</h2>
+            <p class="blog-featured-excerpt">
+              Why Wideleg, Baggy, Straight Fit, and Normal Fit are dominating menswear retail shelves — and how to balance your set ratios.
+            </p>
+            <p class="blog-meta-line">Dec 2026 &nbsp;•&nbsp; 5 min read &nbsp;•&nbsp; Kochi Wholesale Desk</p>
+            <button type="button" class="blog-read-btn" data-read-id="featured-denim-trends-2026">
+              <span>Read Featured Guide</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ARTICLES GRID WITH FILTERS
+         ====================================================================== -->
+    <section class="blog-grid-section">
+      <div class="site-container">
+        <div class="blog-toolbar">
+          <div>
+            <p class="typo-eyebrow section-eyebrow">Latest Stories</p>
+            <h2 class="typo-section-title">Wholesale Insights</h2>
+          </div>
+
+          <div class="blog-filters" role="group" aria-label="Filter blog articles">
+            <button type="button" class="blog-filter-pill is-active" data-filter="all" aria-pressed="true">All Articles</button>
+            <button type="button" class="blog-filter-pill" data-filter="fits" aria-pressed="false">Denim Fits</button>
+            <button type="button" class="blog-filter-pill" data-filter="wholesale" aria-pressed="false">Wholesale Guide</button>
+            <button type="button" class="blog-filter-pill" data-filter="fabric" aria-pressed="false">Fabric Care</button>
+            <button type="button" class="blog-filter-pill" data-filter="trends" aria-pressed="false">Store Trends</button>
+          </div>
+        </div>
+
+        <div id="blogGrid" class="blog-grid">
+          <!-- Rendered dynamically by js/blog.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         WHOLESALE CTA BAND
+         ====================================================================== -->
+    <section class="blog-cta-band">
+      <div class="blog-cta-inner">
+        <p class="typo-eyebrow" style="color: #8c8c90; margin-bottom: 0.75rem;">Showroom Support</p>
+        <h2 class="typo-newsletter-title" style="margin-bottom: 0.875rem;">Need Stock <em>Advice?</em></h2>
+        <p class="typo-subtitle" style="color: #9a9a9e;">
+          Speak directly with our Kochi wholesale desk for fit recommendations, latest wash photos, and bulk pricing.
+        </p>
+        <div class="blog-cta-actions">
+          <a href="https://wa.me/918590853704?text=Hi%20Denim%20Store%20Kochi%2C%20I%20would%20like%20advice%20on%20wholesale%20denim%20stock." target="_blank" rel="noopener noreferrer" class="fav-bulk-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2a9.96 9.96 0 0 0-8.52 15.16L2 22l4.98-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.95.78.79-2.88-.2-.3a8.25 8.25 0 1 1 6.86 3.73Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+            </svg>
+            <span>Chat on WhatsApp</span>
+          </a>
+          <a href="./jeans.html" class="hero-btn-secondary">Browse Jeans Fits</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div id="blogModalOverlay" class="blog-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+    <div class="blog-modal">
+      <button id="blogModalClose" type="button" class="blog-modal-close" aria-label="Close article">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <img id="blogModalImg" src="./assets/images/hero-denim.jpg" alt="" class="blog-modal-hero" />
+      <div class="blog-modal-body">
+        <span id="blogModalTag" class="blog-tag">Guide</span>
+        <h2 id="blogModalTitle" class="blog-modal-title"></h2>
+        <p id="blogModalMeta" class="blog-meta-line" style="margin-bottom: 0;"></p>
+        <div id="blogModalContent" class="blog-modal-content"></div>
+        <div class="blog-modal-footer">
+          <p>Interested in stocking this collection?</p>
+          <a id="blogModalWaBtn" href="https://wa.me/918590853704" target="_blank" rel="noopener noreferrer" class="fav-bulk-btn" style="padding: 0.7rem 1.4rem; font-size: 12.5px;">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2a9.96 9.96 0 0 0-8.52 15.16L2 22l4.98-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.95.78.79-2.88-.2-.3a8.25 8.25 0 1 1 6.86 3.73Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
+            </svg>
+            <span>Enquire on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="site-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" style="display: inline-block; margin-bottom: 1.25rem;">
+            <img src="./assets/images/logo.svg" alt="Denim Store Kochi" class="footer-logo-img" />
+          </a>
+          <p class="typo-footer-desc" style="margin-bottom: 1rem;">
+            Premium fashion crafted for the modern wardrobe. Timeless pieces, exceptional quality.
+          </p>
+          <a href="./index.html#location" class="footer-location-link" style="margin-bottom: 0.65rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Colombo Junction, Market Rd, Marine Drive, Kochi 682011</span>
+          </a>
+          <a href="https://wa.me/918590853704" target="_blank" rel="noopener noreferrer" class="footer-location-link" style="margin-bottom: 1.35rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+            </svg>
+            <span>+91 85908 53704</span>
+          </a>
+          <div class="social-row">
+            <a href="#" class="social-circle typo-social-badge" aria-label="Instagram">IG</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="Twitter">TW</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="TikTok">TK</a>
+            <a href="#" class="social-circle typo-social-badge" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Company</h3>
+          <ul class="footer-links-list">
+            <li><a href="./index.html" class="typo-footer-link footer-link">About Us</a></li>
+            <li><a href="./blog.html" class="typo-footer-link footer-link">Blog</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Press</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Sustainability</a></li>
+            <li><a href="./index.html#location" class="typo-footer-link footer-link">Stores</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Collections</h3>
+          <ul class="footer-links-list">
+            <li><a href="./jeans.html" class="typo-footer-link footer-link">Jeans</a></li>
+            <li><a href="./index.html#categories" class="typo-footer-link footer-link">Linen</a></li>
+            <li><a href="./index.html#categories" class="typo-footer-link footer-link">Shorts</a></li>
+            <li><a href="./index.html#categories" class="typo-footer-link footer-link">Cotton Pant</a></li>
+            <li><a href="./index.html#categories" class="typo-footer-link footer-link">Armani</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Support</h3>
+          <ul class="footer-links-list">
+            <li><a href="#" class="typo-footer-link footer-link">FAQ</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Shipping</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Returns</a></li>
+            <li><a href="./product.html" class="typo-footer-link footer-link">Size Guide</a></li>
+            <li><a href="./index.html#location" class="typo-footer-link footer-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-offset">
+          <h3 class="typo-footer-heading footer-heading-gap">Policies</h3>
+          <ul class="footer-links-list">
+            <li><a href="#" class="typo-footer-link footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Terms of Service</a></li>
+            <li><a href="#" class="typo-footer-link footer-link">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared JS + Blog JS -->
+  <script src="./js/main.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/favorites.js"></script>
+  <script src="./js/blog.js"></script>
+</body>
+</html>
