@@ -77,13 +77,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 </svg>
               </button>
               <a href="${item.url}" aria-label="View ${item.name} details" style="display:block;width:100%;height:100%;">
-                <img src="${item.image}" alt="${item.name}" loading="lazy" />
+                <img src="${item.image}" alt="${item.brand} ${item.name} (Code ${item.code}) — Saved Favorite at Denim Store Kochi" title="${item.name} — ${item.code}" loading="lazy" />
               </a>
             </div>
             <div class="product-body">
               ${
                 (item.brand || "").toLowerCase().includes("cross country")
-                  ? `<div class="brand-logo-row"><img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-sm" /><p class="typo-product-brand">${item.brand}</p></div>`
+                  ? `<div class="brand-logo-row"><img src="./assets/images/cross-country-logo.png" alt="Cross Country — Built for the Journey brand logo" title="Cross Country" class="brand-logo-sm" /><p class="typo-product-brand">${item.brand}</p></div>`
                   : `<p class="typo-product-brand">${item.brand}</p>`
               }
               <h3 class="typo-product-title product-title-gap">

@@ -70,18 +70,24 @@ document.addEventListener("DOMContentLoaded", () => {
       image: "./assets/images/hero-denim.jpg",
       position: "right center",
       scale: "scale(1)",
+      alt: "Men's light-wash oversized denim jacket and straight-fit jeans — Denim Store Kochi wholesale lookbook",
+      imgTitle: "Denim That Defines Your Style — Denim Store Kochi",
     },
     {
       title: "CRAFTED FOR<br>EVERYDAY<br>COMFORT.",
       image: "./assets/images/hero-denim.jpg",
       position: "86% 42%",
       scale: "scale(1.06)",
+      alt: "Classic everyday comfort denim styling — Denim Store Kochi wholesale menswear",
+      imgTitle: "Crafted for Everyday Comfort — Denim Store Kochi",
     },
     {
       title: "WHOLESALE<br>QUALITY YOU<br>CAN TRUST.",
       image: "./assets/images/hero-denim.jpg",
       position: "74% 62%",
       scale: "scale(1.09)",
+      alt: "Factory-direct wholesale denim quality from Marine Drive, Kochi — Denim Store Kochi",
+      imgTitle: "Wholesale Quality You Can Trust — Denim Store Kochi",
     },
   ];
 
@@ -116,6 +122,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (heroImage) {
       heroImage.style.objectPosition = slide.position;
       heroImage.style.transform = slide.scale;
+      heroImage.alt = slide.alt;
+      heroImage.title = slide.imgTitle;
     }
 
     heroDots.forEach((dot, i) => {

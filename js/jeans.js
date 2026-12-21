@@ -249,7 +249,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const openLightbox = (src, alt) => {
     if (!lightbox || !lightboxImg) return;
     lightboxImg.src = src;
-    lightboxImg.alt = alt;
+    lightboxImg.alt = `${alt} — Denim Store Kochi`;
+    lightboxImg.title = alt;
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -323,12 +324,12 @@ document.addEventListener("DOMContentLoaded", () => {
             <svg viewBox="0 0 24 24"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" /></svg>
           </button>
           <a href="./product.html?code=${encodeURIComponent(item.code)}" aria-label="View ${item.name} details" style="display:block;width:100%;height:100%;">
-            <img src="${item.image}" alt="${item.name} — ${item.fitLabel}" loading="lazy" />
+            <img src="${item.image}" alt="${item.brand} ${item.name} (${item.fitLabel}, Code ${item.code}) — Wholesale at Denim Store Kochi" title="${item.name} — ${item.fitLabel} (${item.code})" loading="lazy" />
           </a>
         </div>
         <div class="product-body">
           <div class="brand-logo-row">
-            <img src="./assets/images/cross-country-logo.png" alt="Cross Country logo" class="brand-logo-sm" />
+            <img src="./assets/images/cross-country-logo.png" alt="Cross Country — Built for the Journey brand logo" title="Cross Country" class="brand-logo-sm" />
             <p class="typo-product-brand">${item.brand}</p>
           </div>
           <h3 class="typo-product-title product-title-gap">

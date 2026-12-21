@@ -71,7 +71,8 @@ document.addEventListener("DOMContentLoaded", () => {
       mainImg.style.opacity = "0";
       setTimeout(() => {
         mainImg.src = item.src;
-        mainImg.alt = `${productData.name} — ${item.label}`;
+        mainImg.alt = `${productData.brand} ${productData.name} (${productData.code}) — ${item.label} | Denim Store Kochi`;
+        mainImg.title = `${productData.name} — ${item.label}`;
       }, 120);
     }
 
@@ -79,7 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (captionEl) captionEl.textContent = item.label;
     if (lightboxImg && lightbox?.classList.contains("is-open")) {
       lightboxImg.src = item.src;
-      lightboxImg.alt = `${productData.name} — ${item.label}`;
+      lightboxImg.alt = `${productData.brand} ${productData.name} (${productData.code}) — ${item.label} | Denim Store Kochi`;
+      lightboxImg.title = `${productData.name} — ${item.label}`;
     }
 
     thumbBtns.forEach((btn, i) => {
@@ -119,7 +121,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!lightbox || !lightboxImg) return;
     const item = productData.images[currentIndex];
     lightboxImg.src = item.src;
-    lightboxImg.alt = `${productData.name} — ${item.label}`;
+    lightboxImg.alt = `${productData.brand} ${productData.name} (${productData.code}) — ${item.label} | Denim Store Kochi`;
+    lightboxImg.title = `${productData.name} — ${item.label}`;
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";

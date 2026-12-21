@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderCard = (a) => `
     <article class="blog-card">
       <div class="blog-card-img-wrap">
-        <img src="${a.image}" alt="${a.title}" loading="lazy" />
+        <img src="${a.image}" alt="${a.title} — Denim Store Kochi Journal" title="${a.title}" loading="lazy" />
       </div>
       <div class="blog-card-body">
         <div class="blog-card-top">
@@ -195,7 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (modalImg) {
       modalImg.src = article.image;
-      modalImg.alt = article.title;
+      modalImg.alt = `${article.title} — Denim Store Kochi Journal`;
+      modalImg.title = article.title;
     }
     if (modalTag) modalTag.textContent = article.category;
     if (modalTitle) modalTitle.textContent = article.title;

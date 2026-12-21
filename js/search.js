@@ -6,11 +6,75 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_NUMBER = "918590853704";
+  const SEARCH_DELAY_MS = 650; // Brief window so the search Lottie animation plays cleanly
+  let activeLottieInstance = null;
+
+  /* Dynamically load official lottie-web player & local JSON data wrapper once */
+  const loadScript = (src, attr) =>
+    new Promise((resolve) => {
+      const existing = document.querySelector(`script[${attr}]`);
+      if (existing) {
+        if (existing.dataset.loaded === "1") resolve();
+        else existing.addEventListener("load", resolve, { once: true });
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = src;
+      s.setAttribute(attr, "true");
+      s.addEventListener("load", () => {
+        s.dataset.loaded = "1";
+        resolve();
+      });
+      s.addEventListener("error", resolve);
+      document.head.appendChild(s);
+    });
+
+  const lottieReady = Promise.all([
+    window.lottie
+      ? Promise.resolve()
+      : loadScript("https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js", "data-lottie-web"),
+    window.SEARCH_LOTTIE_DATA
+      ? Promise.resolve()
+      : loadScript("./js/search-animation-data.js", "data-search-lottie-data"),
+  ]);
+
   const searchInput = document.getElementById("searchInput");
   const searchModal = document.querySelector(".search-modal");
   const searchOverlay = document.getElementById("searchOverlay");
 
   if (!searchInput || !searchModal) return;
+
+  const lottieMarkup = (sizePx = 190) =>
+    `<div class="search-lottie-box" data-lottie-mount style="width:${sizePx}px;height:${Math.round(sizePx * 0.78)}px;"></div>`;
+
+  const mountSearchLottie = (container) => {
+    if (activeLottieInstance) {
+      try {
+        activeLottieInstance.destroy();
+      } catch {
+        /* ignore */
+      }
+      activeLottieInstance = null;
+    }
+    const target = container.querySelector("[data-lottie-mount]");
+    if (!target) return;
+
+    lottieReady.then(() => {
+      if (!target.isConnected || !window.lottie) return;
+      const config = {
+        container: target,
+        renderer: "svg",
+        loop: true,
+        autoplay: true,
+      };
+      if (window.SEARCH_LOTTIE_DATA) {
+        config.animationData = window.SEARCH_LOTTIE_DATA;
+      } else {
+        config.path = "./assets/animations/search-animation.json";
+      }
+      activeLottieInstance = window.lottie.loadAnimation(config);
+    });
+  };
 
   /* Complete searchable store index */
   const searchIndex = [
@@ -237,11 +301,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let currentMatches = [];
+  let searchTimer = null;
 
   const renderResults = (rawQuery) => {
     const query = rawQuery.trim().toLowerCase();
 
     if (!query) {
+      if (activeLottieInstance) {
+        try { activeLottieInstance.destroy(); } catch { /* ignore */ }
+        activeLottieInstance = null;
+      }
       resultsWrap.innerHTML = "";
       resultsWrap.classList.remove("has-results");
       currentMatches = [];
@@ -263,12 +332,14 @@ document.addEventListener("DOMContentLoaded", () => {
       );
       resultsWrap.innerHTML = `
         <div class="search-empty">
+          ${lottieMarkup(200)}
           <p>No matches found for "<strong>${escapeHtml(rawQuery.trim())}</strong>"</p>
           <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer" class="search-empty-wa">
             Ask on WhatsApp →
           </a>
         </div>
       `;
+      mountSearchLottie(resultsWrap);
       return;
     }
 
@@ -285,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
           .map(
             (item) => `
           <a href="${item.url}" class="search-result-item">
-            <img src="${item.image}" alt="${escapeHtml(item.title)}" class="search-result-thumb" />
+            <img src="${item.image}" alt="${escapeHtml(item.title)} — ${escapeHtml(item.type)} | Denim Store Kochi" title="${escapeHtml(item.title)}" class="search-result-thumb" />
             <div class="search-result-info">
               <div class="search-result-title-row">
                 <span class="search-result-title">${escapeHtml(item.title)}</span>
@@ -311,24 +382,57 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
+  const triggerSearch = (rawQuery) => {
+    clearTimeout(searchTimer);
+    const query = rawQuery.trim();
+
+    if (!query) {
+      if (activeLottieInstance) {
+        try { activeLottieInstance.destroy(); } catch { /* ignore */ }
+        activeLottieInstance = null;
+      }
+      resultsWrap.innerHTML = "";
+      resultsWrap.classList.remove("has-results");
+      currentMatches = [];
+      return;
+    }
+
+    resultsWrap.classList.add("has-results");
+    resultsWrap.innerHTML = `
+      <div class="search-loading">
+        ${lottieMarkup(210)}
+        <p>Searching for "<strong>${escapeHtml(query)}</strong>"...</p>
+      </div>
+    `;
+    mountSearchLottie(resultsWrap);
+
+    searchTimer = setTimeout(() => {
+      renderResults(rawQuery);
+    }, SEARCH_DELAY_MS);
+  };
+
   searchInput.addEventListener("input", () => {
-    renderResults(searchInput.value);
+    triggerSearch(searchInput.value);
   });
 
   searchInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && currentMatches.length > 0) {
-      e.preventDefault();
-      window.location.href = currentMatches[0].url;
+    if (e.key === "Enter") {
+      clearTimeout(searchTimer);
+      renderResults(searchInput.value);
+      if (currentMatches.length > 0) {
+        e.preventDefault();
+        window.location.href = currentMatches[0].url;
+      }
     }
   });
 
-  /* Make quick tags inside search modal fill the search box & show live results */
+  /* Make quick tags inside search modal fill the search box & show animated search */
   searchModal.querySelectorAll(".search-tag").forEach((tag) => {
     tag.addEventListener("click", (e) => {
       e.preventDefault();
       const label = tag.textContent.trim();
       searchInput.value = label;
-      renderResults(label);
+      triggerSearch(label);
       searchInput.focus();
     });
   });
