@@ -1809,3 +1809,159 @@ body.offline-locked {
     animation: none;
   }
 }
+
+/* ---------- Backend Data Loading Shimmer Skeleton Cards ---------- */
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skeleton-box {
+  background: linear-gradient(
+    90deg,
+    #efede9 25%,
+    #f9f8f6 50%,
+    #efede9 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.45s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+.skeleton-img {
+  aspect-ratio: 3 / 3.55;
+  width: 100%;
+  border-radius: 0;
+}
+
+.skeleton-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.skeleton-brand {
+  width: 42%;
+  height: 11px;
+}
+
+.skeleton-title {
+  width: 68%;
+  height: 16px;
+  margin-bottom: 0.35rem;
+}
+
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.skeleton-key {
+  width: 30%;
+  height: 10px;
+}
+
+.skeleton-val {
+  width: 44%;
+  height: 10px;
+}
+
+.skeleton-price {
+  width: 62%;
+  height: 13px;
+  margin-top: 0.45rem;
+}
+
+.skeleton-btn {
+  width: 100%;
+  height: 38px;
+  border-radius: var(--radius-cta);
+  margin-top: 0.25rem;
+}
+
+/* Product Details Page Shimmer State */
+.pdp-loading .pdp-title,
+.pdp-loading .pdp-spec-val,
+.pdp-loading .pdp-color-list,
+.pdp-loading .pdp-stock-pill {
+  position: relative;
+  color: transparent !important;
+  background: linear-gradient(
+    90deg,
+    #efede9 25%,
+    #f9f8f6 50%,
+    #efede9 75%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: skeleton-wave 1.45s ease-in-out infinite;
+  border-color: transparent !important;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.pdp-loading .pdp-title {
+  min-height: 2.3rem;
+  max-width: 72%;
+}
+
+.pdp-loading .pdp-spec-val {
+  min-width: 104px;
+  min-height: 14px;
+  border-radius: 5px;
+}
+
+.pdp-loading .pdp-color-list * {
+  visibility: hidden;
+}
+
+.pdp-loading .pdp-color-list {
+  min-height: 32px;
+  border-radius: 9999px;
+}
+
+.pdp-loading .pdp-stock-dot {
+  opacity: 0;
+}
+
+.pdp-loading .pdp-main-frame {
+  background: linear-gradient(
+    90deg,
+    #efede9 25%,
+    #f9f8f6 50%,
+    #efede9 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.45s ease-in-out infinite;
+}
+
+.pdp-loading .pdp-main-img {
+  opacity: 0 !important;
+}
+
+@keyframes skeleton-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-box,
+  .pdp-loading .pdp-title,
+  .pdp-loading .pdp-spec-val,
+  .pdp-loading .pdp-color-list,
+  .pdp-loading .pdp-stock-pill,
+  .pdp-loading .pdp-main-frame {
+    animation: none;
+  }
+}

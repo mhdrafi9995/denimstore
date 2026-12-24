@@ -76,8 +76,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  /* Complete searchable store index */
-  const searchIndex = [
+  /* Complete searchable store index (Product entries hydrate live from Supabase) */
+  let searchIndex = [
     /* Categories & Fits */
     {
       type: "Category",
@@ -436,6 +436,33 @@ document.addEventListener("DOMContentLoaded", () => {
       searchInput.focus();
     });
   });
+
+  /* Hydrate live Supabase in-stock products into instant search */
+  const mergeLiveSearchProducts = (inStock) => {
+    if (!Array.isArray(inStock)) return;
+    const baseEntries = searchIndex.filter((item) => item.type !== "Product");
+    const liveEntries = inStock.map((p) => ({
+      type: "Product",
+      title: `${p.brand} ${p.fit}`,
+      meta: `${p.code} • ${p.fabric} • ${p.sizeRatio} • ${p.stock} in stock`,
+      keywords: `${p.brand} ${p.fit} ${p.code} ${p.fabric} ${p.sizeRatio} ${p.moq} ${p.colors} jeans wholesale`,
+      image: p.image,
+      url: p.url,
+    }));
+    searchIndex = [...baseEntries, ...liveEntries];
+  };
+
+  if (window.DSProducts) {
+    window.DSProducts.fetchProducts({ includeOutOfStock: false })
+      .then(mergeLiveSearchProducts)
+      .catch(() => {
+        /* Keep existing search index until public read RLS is applied */
+      });
+
+    window.DSProducts.subscribe(({ inStock }) => {
+      mergeLiveSearchProducts(inStock);
+    });
+  }
 
   /* Close search overlay resets stale input only when reopened cleanly */
   searchOverlay?.addEventListener("click", (e) => {

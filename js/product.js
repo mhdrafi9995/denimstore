@@ -6,7 +6,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const WHATSAPP_NUMBER = "918590853704";
-  const PIECES_PER_SET = 5;
+  let piecesPerSet = 5;
 
   const productData = {
     brand: "Cross Country",
@@ -14,13 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
     code: "KLC13",
     fabric: "Non Lycra (100% Cotton)",
     sizeRatio: "28-36 (Set of 5)",
-    colors: [
-      { name: "Light Wash Blue", hex: "#8fb1cc" },
-      { name: "Ice Blue", hex: "#b8cfe0" },
-      { name: "Mid Indigo", hex: "#4d6d8c" },
-      { name: "Dark Indigo", hex: "#28364a" },
-      { name: "Charcoal Black", hex: "#262629" },
-    ],
+    moq: "1 Set = 5 Pcs",
+    colorsLabel: "5 Shades",
     images: [
       { src: "./assets/images/cat-jeans.jpg", label: "Front View" },
       { src: "./assets/images/product-2-side.jpg", label: "Side Profile" },
@@ -28,6 +23,33 @@ document.addEventListener("DOMContentLoaded", () => {
       { src: "./assets/images/product-4-detail.jpg", label: "Fabric & Stitch Detail" },
       { src: "./assets/images/product-5-folded.jpg", label: "5-Color Wholesale Stack" },
     ],
+  };
+
+  /* Color name → dot hex mapping for display-only chips */
+  const resolveColorHex = (name) => {
+    const n = String(name || "").toLowerCase().trim();
+    if (n.includes("dark blue") || n.includes("navy")) return "#1e3a5f";
+    if (n.includes("ice blue") || n.includes("sky")) return "#b8cfe0";
+    if (n.includes("light wash") || n.includes("light blue")) return "#8fb1cc";
+    if (n.includes("dark indigo")) return "#28364a";
+    if (n.includes("mid indigo") || n.includes("indigo")) return "#4d6d8c";
+    if (n.includes("blue")) return "#3b6ea5";
+    if (n.includes("charcoal")) return "#2f3136";
+    if (n.includes("black")) return "#1c1c1e";
+    if (n.includes("grey") || n.includes("gray")) return "#7a7d84";
+    if (n.includes("beige") || n.includes("khaki") || n.includes("sand") || n.includes("cream")) return "#c8b69e";
+    if (n.includes("brown") || n.includes("coffee")) return "#6e4c36";
+    if (n.includes("olive") || n.includes("green")) return "#5a6b47";
+    if (n.includes("white") || n.includes("ivory")) return "#f2f2f0";
+    return "#9ca3af";
+  };
+
+  /* Parse pieces per set from MOQ text (e.g. "8 Pcs" -> 8, "1 Set = 5 Pcs" -> 5) */
+  const parsePiecesPerSet = (moqText) => {
+    const s = String(moqText || "");
+    const pcsMatch = s.match(/(\d+)\s*(?:pcs|pc|pieces|piece)/i);
+    if (pcsMatch) return Math.max(1, Number(pcsMatch[1]));
+    return 5;
   };
 
   /* ---------- Optional URL Code Display ---------- */
@@ -164,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyBtnText = document.getElementById("copyBtnText");
 
   const buildMessage = () => {
-    const totalPcs = sets * PIECES_PER_SET;
+    const totalPcs = sets * piecesPerSet;
     const note = buyerNoteInput?.value.trim();
     const lines = [
       `Hi Denim Store Kochi,`,
@@ -173,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `• Product: ${productData.brand} ${productData.name}`,
       `• Code: ${productData.code}`,
       `• Fabric: ${productData.fabric}`,
-      `• Available Colors: ${productData.colors.length} Shades`,
+      `• Available Colors: ${productData.colorsLabel}`,
       `• Size Ratio: ${productData.sizeRatio}`,
       `• Quantity: ${sets} Set${sets > 1 ? "s" : ""} (${totalPcs} Pcs)`,
     ];
@@ -186,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const updateWhatsAppLink = () => {
     if (qtyDisplay) qtyDisplay.textContent = String(sets);
     if (totalPcsEl) {
-      const totalPcs = sets * PIECES_PER_SET;
+      const totalPcs = sets * piecesPerSet;
       totalPcsEl.innerHTML = `= <strong>${totalPcs} Pieces</strong> total (${productData.sizeRatio})`;
     }
     if (whatsappBtn) {
@@ -210,6 +232,178 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   buyerNoteInput?.addEventListener("input", updateWhatsAppLink);
+
+  /* ---------- Hydrate Live Product Details from Supabase public."Table" ---------- */
+  const applyLiveProduct = (p) => {
+    if (!p) return;
+    productData.brand = p.brand;
+    productData.name = p.fit;
+    productData.code = p.code;
+    productData.fabric = p.fabric;
+    productData.sizeRatio = p.sizeRatio;
+    productData.moq = p.moq;
+    productData.stock = p.stock;
+    productData.colorsLabel = p.colors || "5 Shades";
+    piecesPerSet = parsePiecesPerSet(p.moq);
+
+    /* Put live Supabase image_url as primary gallery slide with safe fallback */
+    productData.images[0] = { src: p.image, label: "Product Photo" };
+    if (mainImg) {
+      mainImg.onerror = () => {
+        mainImg.onerror = null;
+        mainImg.src = "./assets/images/cat-jeans.jpg";
+        mainFrame?.classList.add("is-loaded");
+        mainImg.style.opacity = "1";
+      };
+      mainImg.src = p.image;
+      mainImg.alt = `${p.brand} ${p.fit} (Code ${p.code}) — Wholesale at Denim Store Kochi`;
+      mainImg.title = `${p.brand} ${p.fit} — ${p.code}`;
+    }
+    const firstThumbImg = document.querySelector(".pdp-thumb img");
+    if (firstThumbImg) {
+      firstThumbImg.onerror = () => {
+        firstThumbImg.onerror = null;
+        firstThumbImg.src = "./assets/images/cat-jeans.jpg";
+      };
+      firstThumbImg.src = p.image;
+      firstThumbImg.alt = `${p.brand} ${p.fit} thumbnail`;
+      firstThumbImg.title = `${p.fit} — Product Photo`;
+    }
+
+    /* Render dynamic display-only color chips from Supabase Colors column */
+    const colorSummaryEl = document.getElementById("pdpColorsSummary");
+    const colorListEl = document.getElementById("pdpColorList");
+    const rawColors = String(p.colors || "").trim();
+    if (rawColors && colorListEl && window.DSProducts) {
+      const esc = window.DSProducts.escapeHtml;
+      if (rawColors.includes(",")) {
+        const parts = rawColors
+          .split(",")
+          .map((c) => c.trim())
+          .filter(Boolean);
+        if (colorSummaryEl) {
+          colorSummaryEl.textContent = `${parts.length} Shade${parts.length !== 1 ? "s" : ""}`;
+        }
+        colorListEl.innerHTML = parts
+          .map(
+            (colorName) =>
+              `<span class="pdp-color-chip"><span class="pdp-color-dot" style="background-color: ${resolveColorHex(colorName)};"></span>${esc(colorName)}</span>`
+          )
+          .join("");
+      } else {
+        if (colorSummaryEl) colorSummaryEl.textContent = rawColors;
+        colorListEl.innerHTML = `<span class="pdp-color-chip">${esc(rawColors)}</span>`;
+      }
+    }
+
+    const brandWrap = document.getElementById("pdpBrandWrap");
+    if (brandWrap && window.DSProducts) {
+      brandWrap.innerHTML = window.DSProducts.renderBrandHtml(p.brand, true);
+    }
+
+    const titleEl = document.getElementById("pdpTitle");
+    if (titleEl) titleEl.textContent = p.fit;
+
+    document.querySelectorAll("[data-product-code]").forEach((el) => {
+      el.textContent = p.code;
+    });
+
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    setText("pdpSpecFabric", p.fabric);
+    setText("pdpSpecFit", p.fit);
+    setText("pdpSpecRatio", p.sizeRatio);
+    setText("pdpSpecMoq", p.moq);
+    setText("pdpSpecColors", p.colors);
+    setText("pdpSpecStock", p.stock > 0 ? `${p.stock} Available` : "Out of Stock");
+
+    const stockPill = document.getElementById("pdpStockPill");
+    const stockText = document.getElementById("pdpStockText");
+    if (p.stock > 0) {
+      if (stockText) stockText.textContent = `In Stock (${p.stock}) • Wholesale`;
+      if (stockPill) {
+        stockPill.style.backgroundColor = "";
+        stockPill.style.borderColor = "";
+        stockPill.style.color = "";
+      }
+    } else {
+      if (stockText) stockText.textContent = "Currently Out of Stock";
+      if (stockPill) {
+        stockPill.style.backgroundColor = "#fef2f2";
+        stockPill.style.borderColor = "#fecaca";
+        stockPill.style.color = "#dc2626";
+      }
+    }
+
+    /* Update Favorite button attributes to match live product */
+    const favBtn = document.querySelector(".pdp-fav-btn");
+    if (favBtn) {
+      favBtn.dataset.favId = p.id;
+      favBtn.dataset.favBrand = p.brand;
+      favBtn.dataset.favName = p.fit;
+      favBtn.dataset.favCode = p.code;
+      favBtn.dataset.favFit = p.fit;
+      favBtn.dataset.favFabric = p.fabric;
+      favBtn.dataset.favRatio = p.sizeRatio;
+      favBtn.dataset.favMoq = p.moq;
+      favBtn.dataset.favColors = p.colors;
+      favBtn.dataset.favImage = p.image;
+      favBtn.dataset.favUrl = p.url;
+      window.DSFavorites?.syncButtons();
+    }
+
+    /* Update page title cleanly */
+    document.title = `${p.fit} (${p.code}) — Denim Store Kochi`;
+
+    /* Update WhatsApp message button label cleanly */
+    const waLabel = whatsappBtn?.querySelector("span");
+    if (waLabel) {
+      waLabel.textContent = p.stock > 0 ? "Enquire on WhatsApp" : "Ask Restock on WhatsApp";
+    }
+
+    updateWhatsAppLink();
+  };
+
+  const pdpSection = document.getElementById("pdpSection");
+  const clearPdpLoading = () => {
+    pdpSection?.classList.remove("pdp-loading");
+  };
+
+  if (window.DSProducts) {
+    if (urlCode) {
+      window.DSProducts.fetchProductByCode(urlCode)
+        .then((found) => {
+          if (found) applyLiveProduct(found);
+        })
+        .catch(() => {
+          /* Keeps default view intact on network error */
+        })
+        .finally(clearPdpLoading);
+    } else {
+      window.DSProducts.fetchProducts({ includeOutOfStock: false })
+        .then((items) => {
+          if (items && items.length > 0) applyLiveProduct(items[0]);
+        })
+        .catch(() => {
+          /* Keeps default view intact on network error */
+        })
+        .finally(clearPdpLoading);
+    }
+
+    window.DSProducts.subscribe(({ all, inStock }) => {
+      if (urlCode) {
+        const updated = all.find((item) => item.code.toLowerCase() === urlCode.toLowerCase());
+        if (updated) applyLiveProduct(updated);
+      } else if (inStock.length > 0) {
+        applyLiveProduct(inStock[0]);
+      }
+      clearPdpLoading();
+    });
+  } else {
+    clearPdpLoading();
+  }
 
   copyMsgBtn?.addEventListener("click", async () => {
     const msg = buildMessage();

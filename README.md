@@ -32,8 +32,13 @@ denimstorekochi web/
 │   └── product.css             # Product details page styling (gallery, enquiry, size guide, lightbox)
 ├── js/
 │   ├── tailwind.config.js      # Tailwind theme configuration linked to design fonts/colors
-│   ├── main.js                 # Shared UI (mobile menu, search, hero dots, newsletter, shimmer)
-│   └── product.js              # 5-photo gallery, zoom lightbox, color/qty & WhatsApp builder
+│   ├── supabase-config.js      # Public Supabase URL & publishable key (no secret/service role keys)
+│   ├── products-service.js     # Live fetch & Realtime sync from public."Table" (Stock > 0)
+│   ├── home-products.js        # Hydrates New Arrivals cards on index.html from Supabase
+│   ├── main.js                 # Shared UI (mobile menu, search, hero dots, enquiry, shimmer)
+│   └── product.js              # 5-photo gallery, zoom lightbox, live specs & WhatsApp builder
+├── supabase/
+│   └── rls-public-read.sql     # Secure public read-only SELECT RLS policy for public."Table"
 └── README.md                   # Project structure & quick customization guide
 ```
 

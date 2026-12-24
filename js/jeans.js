@@ -31,8 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   };
 
-  /* Pants catalog grouped by fit */
-  const pantsCatalog = [
+  /* Pants catalog grouped by fit (hydrated live from Supabase public."Table") */
+  let pantsCatalog = [
     /* WIDELEG */
     {
       fit: "wideleg",
@@ -356,6 +356,11 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="typo-spec-label">Colors</span>
               <span class="typo-spec-value">${item.colors}</span>
             </div>
+            ${
+              item.stock !== undefined
+                ? `<div class="product-spec-row"><span class="typo-spec-label">Stock</span><span class="typo-spec-value" style="color: var(--color-whatsapp);">${item.stock} in stock</span></div>`
+                : ""
+            }
           </div>
           <div class="product-footer">
             <div class="pant-card-links">
@@ -448,8 +453,83 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* Initial load from query param */
+  /* Update fit card style count badges when live Supabase rows arrive */
+  const updateFitCounts = () => {
+    fitCards.forEach((card) => {
+      const key = card.dataset.fit;
+      const count = pantsCatalog.filter((item) => item.fit === key).length;
+      const countSpan = card.querySelector(".fit-card-meta span");
+      if (countSpan) {
+        countSpan.textContent = `${count} Style${count !== 1 ? "s" : ""}`;
+      }
+    });
+  };
+
+  const applySupabaseRows = (rows) => {
+    const api = window.DSProducts;
+    if (!api || !Array.isArray(rows)) return;
+    pantsCatalog = rows.map((p) => ({
+      fit: p.fitKey,
+      fitLabel: p.fit,
+      brand: p.brand,
+      name: p.fit,
+      code: p.code,
+      fabric: p.fabric,
+      ratio: p.sizeRatio,
+      moq: p.moq,
+      colors: p.colors,
+      stock: p.stock,
+      image: p.image,
+    }));
+    updateFitCounts();
+    const current = new URLSearchParams(window.location.search).get("fit") || "all";
+    setActiveFit(current, false);
+  };
+
+  const renderSkeletons = (count = 4) => {
+    if (!pantsGrid) return;
+    const card = `
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton-box skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-box skeleton-brand"></div>
+          <div class="skeleton-box skeleton-title"></div>
+          <div class="skeleton-row"><div class="skeleton-box skeleton-key"></div><div class="skeleton-box skeleton-val"></div></div>
+          <div class="skeleton-row"><div class="skeleton-box skeleton-key"></div><div class="skeleton-box skeleton-val"></div></div>
+          <div class="skeleton-row"><div class="skeleton-box skeleton-key"></div><div class="skeleton-box skeleton-val"></div></div>
+          <div class="skeleton-row"><div class="skeleton-box skeleton-key"></div><div class="skeleton-box skeleton-val"></div></div>
+          <div class="skeleton-box skeleton-price"></div>
+          <div class="skeleton-box skeleton-btn"></div>
+        </div>
+      </div>
+    `;
+    pantsGrid.setAttribute("aria-busy", "true");
+    pantsGrid.innerHTML = card.repeat(count);
+  };
+
+  /* Initial load from query param — show shimmer while waiting for live Supabase data */
   const params = new URLSearchParams(window.location.search);
   const initialFit = params.get("fit") || "all";
-  setActiveFit(initialFit, false);
+
+  if (window.DSProducts) {
+    renderSkeletons(4);
+    if (showcaseCount) showcaseCount.textContent = "Loading live wholesale stock...";
+
+    window.DSProducts.fetchProducts({ includeOutOfStock: false })
+      .then((inStock) => {
+        pantsGrid?.setAttribute("aria-busy", "false");
+        applySupabaseRows(inStock);
+      })
+      .catch(() => {
+        pantsGrid?.setAttribute("aria-busy", "false");
+        setActiveFit(initialFit, false);
+      });
+
+    window.DSProducts.subscribe(({ inStock }) => {
+      pantsGrid?.setAttribute("aria-busy", "false");
+      applySupabaseRows(inStock);
+    });
+  } else {
+    setActiveFit(initialFit, false);
+  }
 });

@@ -151,7 +151,7 @@
     <!-- ======================================================================
          PRODUCT MAIN: 5-PHOTO GALLERY + WHOLESALE ENQUIRY PANEL
          ====================================================================== -->
-    <section class="pdp-section">
+    <section id="pdpSection" class="pdp-section pdp-loading">
       <div class="site-container">
         <div class="pdp-layout">
           <!-- LEFT: 5-Photo Interactive Gallery -->
@@ -212,17 +212,17 @@
           <!-- RIGHT: Simple Premium Info & WhatsApp Enquiry -->
           <div class="pdp-info">
             <div class="pdp-meta-top">
-              <div class="brand-logo-row">
+              <div id="pdpBrandWrap" class="brand-logo-row">
                 <img src="./assets/images/cross-country-logo.png" alt="Cross Country — Built for the Journey brand logo" title="Cross Country" class="brand-logo-pdp" />
                 <p class="typo-product-brand">Cross Country</p>
               </div>
-              <span class="pdp-stock-pill">
+              <span id="pdpStockPill" class="pdp-stock-pill">
                 <span class="pdp-stock-dot"></span>
-                <span>In Stock • Wholesale</span>
+                <span id="pdpStockText">In Stock • Wholesale</span>
               </span>
             </div>
 
-            <h1 class="pdp-title">Straight Fit Jeans</h1>
+            <h1 id="pdpTitle" class="pdp-title">Straight Fit Jeans</h1>
 
             <div class="pdp-rating-row">
               <div class="rating-wrap">
@@ -248,23 +248,27 @@
             <div class="pdp-spec-list">
               <div class="pdp-spec-item">
                 <span class="pdp-spec-key">Fabric</span>
-                <span class="pdp-spec-val">Non Lycra (100% Cotton Denim)</span>
+                <span id="pdpSpecFabric" class="pdp-spec-val">Non Lycra (100% Cotton Denim)</span>
               </div>
               <div class="pdp-spec-item">
                 <span class="pdp-spec-key">Fit</span>
-                <span class="pdp-spec-val">Classic Straight Fit</span>
+                <span id="pdpSpecFit" class="pdp-spec-val">Classic Straight Fit</span>
               </div>
               <div class="pdp-spec-item">
                 <span class="pdp-spec-key">Size Ratio</span>
-                <span class="pdp-spec-val">28-36 (Set of 5)</span>
+                <span id="pdpSpecRatio" class="pdp-spec-val">28-36 (Set of 5)</span>
               </div>
               <div class="pdp-spec-item">
                 <span class="pdp-spec-key">MOQ</span>
-                <span class="pdp-spec-val">1 Set = 5 Pcs</span>
+                <span id="pdpSpecMoq" class="pdp-spec-val">1 Set = 5 Pcs</span>
               </div>
               <div class="pdp-spec-item">
                 <span class="pdp-spec-key">Available Colors</span>
-                <span class="pdp-spec-val">5 Shades</span>
+                <span id="pdpSpecColors" class="pdp-spec-val">5 Shades</span>
+              </div>
+              <div class="pdp-spec-item">
+                <span class="pdp-spec-key">Stock</span>
+                <span id="pdpSpecStock" class="pdp-spec-val">Available</span>
               </div>
             </div>
 
@@ -274,9 +278,9 @@
             <div>
               <div class="pdp-control-label">
                 <span>Available Colors</span>
-                <span class="pdp-control-value">5 Shades</span>
+                <span id="pdpColorsSummary" class="pdp-control-value">5 Shades</span>
               </div>
-              <div class="pdp-color-list" aria-label="Available color shades">
+              <div id="pdpColorList" class="pdp-color-list" aria-label="Available color shades">
                 <span class="pdp-color-chip"><span class="pdp-color-dot" style="background-color: #8fb1cc;"></span>Light Wash</span>
                 <span class="pdp-color-chip"><span class="pdp-color-dot" style="background-color: #b8cfe0;"></span>Ice Blue</span>
                 <span class="pdp-color-chip"><span class="pdp-color-dot" style="background-color: #4d6d8c;"></span>Mid Indigo</span>
@@ -633,11 +637,13 @@
     </div>
   </footer>
 
-  <!-- Main Shared JS + Product Details JS -->
+  <!-- Supabase Public Config + Shared Service + Page Scripts -->
+  <script src="./js/supabase-config.js?v=2"></script>
+  <script src="./js/products-service.js?v=2"></script>
   <script src="./js/main.js"></script>
   <script src="./js/search.js"></script>
   <script src="./js/favorites.js"></script>
-  <script src="./js/product.js"></script>
+  <script src="./js/product.js?v=3"></script>
   <script src="./js/offline.js"></script>
 </body>
 </html>
