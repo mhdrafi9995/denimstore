@@ -233,6 +233,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   buyerNoteInput?.addEventListener("input", updateWhatsAppLink);
 
+  whatsappBtn?.addEventListener("click", (e) => {
+    if (!window.DSEnquiry) return;
+    e.preventDefault();
+    const totalPcs = sets * piecesPerSet;
+    window.DSEnquiry.open({
+      code: productData.code,
+      name: productData.name,
+      brand: productData.brand,
+      extra: `Fabric: ${productData.fabric}, Ratio: ${productData.sizeRatio}, Qty: ${sets} Set${sets > 1 ? "s" : ""} (${totalPcs} Pcs)`,
+      prefillLocation: buyerNoteInput?.value.trim() || "",
+    });
+  });
+
   /* ---------- Hydrate Live Product Details from Supabase public."Table" ---------- */
   const applyLiveProduct = (p) => {
     if (!p) return;
@@ -317,19 +330,19 @@ document.addEventListener("DOMContentLoaded", () => {
     setText("pdpSpecRatio", p.sizeRatio);
     setText("pdpSpecMoq", p.moq);
     setText("pdpSpecColors", p.colors);
-    setText("pdpSpecStock", p.stock > 0 ? `${p.stock} Available` : "Out of Stock");
+    setText("pdpSpecStock", p.isVisible ? (p.stock > 0 ? `${p.stock} Available` : "Available") : "Out of Stock");
 
     const stockPill = document.getElementById("pdpStockPill");
     const stockText = document.getElementById("pdpStockText");
-    if (p.stock > 0) {
-      if (stockText) stockText.textContent = `In Stock (${p.stock}) • Wholesale`;
+    if (p.isVisible) {
+      if (stockText) stockText.textContent = p.stock > 0 ? `In Stock (${p.stock}) • Wholesale` : "In Stock • Wholesale";
       if (stockPill) {
         stockPill.style.backgroundColor = "";
         stockPill.style.borderColor = "";
         stockPill.style.color = "";
       }
     } else {
-      if (stockText) stockText.textContent = "Currently Out of Stock";
+      if (stockText) stockText.textContent = "Currently Unavailable";
       if (stockPill) {
         stockPill.style.backgroundColor = "#fef2f2";
         stockPill.style.borderColor = "#fecaca";
@@ -360,7 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
     /* Update WhatsApp message button label cleanly */
     const waLabel = whatsappBtn?.querySelector("span");
     if (waLabel) {
-      waLabel.textContent = p.stock > 0 ? "Enquire on WhatsApp" : "Ask Restock on WhatsApp";
+      waLabel.textContent = p.isVisible ? "Enquire on WhatsApp" : "Ask Restock on WhatsApp";
     }
 
     updateWhatsAppLink();

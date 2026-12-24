@@ -42,8 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderCard = (p) => {
     const imgAlt = `${p.brand} ${p.fit} (Code ${p.code}) — Wholesale at Denim Store Kochi`;
     const imgTitle = `${p.brand} ${p.fit} — ${p.code}`;
-    const waUrl = api.buildWhatsAppUrl(p);
-    const stockLabel = p.stock > 0 ? `${p.stock} in stock` : "Out of Stock";
+    const stockLabel = p.stock > 0 ? `${p.stock} in stock` : "Available";
+    const ratingText = p.rating || "5.0";
+    const extraDetails = `Fabric: ${p.fabric}, Ratio: ${p.sizeRatio}, MOQ: ${p.moq}`;
 
     return `
       <article class="product-card" data-sb-code="${esc(p.code)}">
@@ -112,23 +113,31 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="product-spec-row">
               <span class="typo-spec-label">Rating</span>
               <div class="rating-wrap">
-                <span class="star-rating" aria-label="5 out of 5 stars">${starSvg.repeat(5)}</span>
-                <span class="rating-score">5.0</span>
+                <span class="star-rating" aria-label="${esc(ratingText)} out of 5 stars">${starSvg.repeat(5)}</span>
+                <span class="rating-score">${esc(ratingText)}</span>
               </div>
             </div>
           </div>
 
           <div class="product-footer">
             <p class="typo-product-price-note product-price-gap">Wholesale Price on Enquiry</p>
-            <a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="whatsapp-cta-btn">
+            <button
+              type="button"
+              class="whatsapp-cta-btn"
+              data-enquire-btn
+              data-enquire-code="${esc(p.code)}"
+              data-enquire-name="${esc(p.fit)}"
+              data-enquire-brand="${esc(p.brand)}"
+              data-enquire-extra="${esc(extraDetails)}"
+            >
               <span class="whatsapp-cta-label typo-whatsapp-cta">
                 ${waSvg}
-                <span>Click to Enquire on WhatsApp</span>
+                <span>Enquire Now</span>
               </span>
               <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
-            </a>
+            </button>
           </div>
         </div>
       </article>

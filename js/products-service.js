@@ -1,19 +1,13 @@
 /**
  * Denim Store Kochi — Shared Supabase Product Service
  * Fetches live wholesale products from public."Table", maps exact schema columns,
- * filters out products with Stock <= 0, resolves image_url / PRODUCT PHOTOS paths,
- * and supports live updates via Supabase Realtime + tab-focus refresh.
+ * filters visibility by Status/Satus, resolves image_url / PRODUCT PHOTOS paths,
+ * and supports live updates via Supabase Realtime + polling + tab-focus refresh.
  */
 
 (() => {
-  const cfg = window.DS_SUPABASE_CONFIG || {
-    url: "https://gidmrvanfebukwqprzvr.supabase.co",
-    publishableKey: "sb_publishable_9itJ9JTC_LnEqIbJc8Wf1A_mpIRZcet",
-    table: "Table",
-    bucket: "PRODUCT PHOTOS",
-    whatsappNumber: "918590853704",
-    defaultImage: "./assets/images/cat-jeans.jpg",
-  };
+  const cfg = window.DS_SUPABASE_CONFIG;
+  if (!cfg) return;
 
   const GLOBAL_CLIENT_KEY = "__DS_SUPABASE_CLIENT__";
   const AUTH_STORAGE_KEY = "dsk-public-readonly-auth";
@@ -21,9 +15,11 @@
   let supabaseClient = window[GLOBAL_CLIENT_KEY] || null;
   let clientInitPromise = null;
   let cachedProducts = null;
-  let lastFetchError = null;
+  let inFlightFetchPromise = null;
   let realtimeChannel = null;
   let realtimeInitPromise = null;
+  let pollTimer = null;
+  const POLL_INTERVAL_MS = 30000;
   const listeners = new Set();
 
   /* Safe HTML escaping for dynamic text */
@@ -60,6 +56,26 @@
     if (raw === undefined || raw === null) return 0;
     const match = String(raw).match(/-?\d+(\.\d+)?/);
     return match ? Number(match[0]) : 0;
+  };
+
+  /* Parse visibility from Status / Satus column (Admin Dashboard uses Status instead of Stock) */
+  const parseIsVisible = (row) => {
+    const raw = pick(row, "Status", "Satus", "status", "satus");
+    if (raw === undefined || raw === null || raw === "") return true; // default visible
+    if (typeof raw === "boolean") return raw;
+    const s = String(raw).toLowerCase().trim();
+    if (["false", "0", "no", "inactive", "hidden", "off", "out of stock", "disabled"].includes(s)) {
+      return false;
+    }
+    return true;
+  };
+
+  /* Parse Rating cleanly (defaults to 5.0 if blank) */
+  const parseRating = (raw) => {
+    if (raw === undefined || raw === null || raw === "") return "5.0";
+    const num = Number(String(raw).match(/\d+(\.\d+)?/)?.[0]);
+    if (!Number.isFinite(num) || num <= 0) return "5.0";
+    return Math.min(5, num).toFixed(1);
   };
 
   /* Normalize fit label into URL/filter slug */
@@ -102,15 +118,17 @@
     const fabric = String(pick(row, "Fabric") || "Non Lycra").trim();
     const sizeRatio = String(pick(row, "Size Ratio", "size_ratio") || "28-36 (Set of 5)").trim();
     const moq = String(pick(row, "MOQ") || "1 Set = 5 Pcs").trim();
-    const code = String(pick(row, "Code") || `DSK-${idx + 1}`).trim();
+    const id = String(pick(row, "id", "ID") || idx + 1);
+    const code = String(pick(row, "Code") || `DSK-${id}`).trim();
     const colorsRaw = pick(row, "Colors");
     const colors = colorsRaw !== undefined ? String(colorsRaw).trim() : "5 colors";
+    const rating = parseRating(pick(row, "Rating", "RATING"));
+    const isVisible = parseIsVisible(row);
     const stock = parseStock(pick(row, "Stock"));
     const imageUrl = String(pick(row, "image_url") || "").trim();
     const imagePath = String(pick(row, "image_path") || "").trim();
     const image = resolveImageUrl(row);
     const fitKey = normalizeFitKey(fit);
-    const id = String(pick(row, "id", "ID") || code || `item-${idx}`);
 
     /* Display title keeps existing clean storefront naming */
     const name = fit;
@@ -129,8 +147,10 @@
       moq,
       code,
       colors,
+      rating,
       stock,
-      inStock: stock > 0,
+      inStock: isVisible,
+      isVisible,
       imageUrl,
       imagePath,
       image,
@@ -201,6 +221,8 @@
       headers: {
         apikey: cfg.publishableKey,
         Accept: "application/json",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        Pragma: "no-cache",
       },
       cache: "no-store",
     });
@@ -223,7 +245,7 @@
     return res.json();
   };
 
-  /* Fetch all products from public."Table" and filter Stock > 0 */
+  /* Fetch all products from public."Table" and filter Stock > 0 (deduplicates concurrent loads) */
   const fetchProducts = async ({ includeOutOfStock = false, force = false } = {}) => {
     if (cachedProducts && !force) {
       return includeOutOfStock
@@ -231,42 +253,61 @@
         : cachedProducts.filter((p) => p.inStock);
     }
 
-    try {
-      const rows = await fetchViaRest();
-      lastFetchError = null;
-      const mapped = (Array.isArray(rows) ? rows : []).map((r, i) => mapRow(r, i));
-      /* Newest items first when id/created_at exists */
-      mapped.sort((a, b) => {
-        const ta = a.raw?.created_at ? Date.parse(a.raw.created_at) : 0;
-        const tb = b.raw?.created_at ? Date.parse(b.raw.created_at) : 0;
-        if (ta && tb) return tb - ta;
-        const na = Number(a.rawId);
-        const nb = Number(b.rawId);
-        if (Number.isFinite(na) && Number.isFinite(nb)) return nb - na;
-        return 0;
-      });
-      cachedProducts = mapped;
-      return includeOutOfStock ? mapped : mapped.filter((p) => p.inStock);
-    } catch (err) {
-      lastFetchError = err;
-      if (err.code === "42501" || err.status === 401) {
-        console.warn(
-          '[DSProducts] Supabase public read access denied on public."Table". ' +
-            "Run supabase/rls-public-read.sql in Supabase SQL Editor to enable public read-only SELECT."
-        );
-      } else {
-        console.warn("[DSProducts] Could not fetch products from Supabase:", err.message);
-      }
-      throw err;
+    if (inFlightFetchPromise && !force) {
+      const all = await inFlightFetchPromise;
+      return includeOutOfStock ? all : all.filter((p) => p.inStock);
     }
+
+    inFlightFetchPromise = (async () => {
+      try {
+        const payload = await fetchViaRest();
+        const rows = Array.isArray(payload)
+          ? payload
+          : Array.isArray(payload?.data)
+          ? payload.data
+          : [];
+        const mapped = rows.map((r, i) => mapRow(r, i));
+        /* Newest items first when id/created_at exists */
+        mapped.sort((a, b) => {
+          const ta = a.raw?.created_at ? Date.parse(a.raw.created_at) : 0;
+          const tb = b.raw?.created_at ? Date.parse(b.raw.created_at) : 0;
+          if (ta && tb) return tb - ta;
+          const na = Number(a.rawId);
+          const nb = Number(b.rawId);
+          if (Number.isFinite(na) && Number.isFinite(nb)) return nb - na;
+          return 0;
+        });
+        cachedProducts = mapped;
+        return mapped;
+      } catch (err) {
+        if (err.code === "42501" || err.status === 401) {
+          console.warn(
+            '[DSProducts] Supabase public read access denied on public."Table". ' +
+              "Run supabase/rls-public-read.sql in Supabase SQL Editor to enable public read-only SELECT."
+          );
+        } else {
+          console.warn("[DSProducts] Could not fetch products from Supabase:", err.message);
+        }
+        throw err;
+      } finally {
+        inFlightFetchPromise = null;
+      }
+    })();
+
+    const all = await inFlightFetchPromise;
+    return includeOutOfStock ? all : all.filter((p) => p.inStock);
   };
 
-  /* Find one product by Code (checks all rows so product.html can show Out of Stock state cleanly) */
+  /* Find one product by Code or fallback DSK-<id> / raw id */
   const fetchProductByCode = async (code, { force = false } = {}) => {
     const target = String(code || "").trim().toLowerCase();
     if (!target) return null;
     const all = await fetchProducts({ includeOutOfStock: true, force });
-    return all.find((p) => p.code.toLowerCase() === target) || null;
+    return (
+      all.find((p) => p.code.toLowerCase() === target) ||
+      all.find((p) => p.rawId.toLowerCase() === target || `dsk-${p.rawId}`.toLowerCase() === target) ||
+      null
+    );
   };
 
   /* Subscribe to live changes when Admin adds/updates/deletes products */
@@ -314,16 +355,31 @@
     return realtimeInitPromise;
   };
 
+  const startPolling = () => {
+    if (pollTimer) return;
+    pollTimer = setInterval(() => {
+      if (!document.hidden && listeners.size > 0) {
+        notifyListeners();
+      }
+    }, POLL_INTERVAL_MS);
+  };
+
   const subscribe = (callback) => {
     if (typeof callback !== "function") return () => {};
     listeners.add(callback);
     ensureRealtime();
+    startPolling();
     return () => listeners.delete(callback);
   };
 
-  /* Refresh on tab focus so Admin updates reflect immediately even without Realtime enabled */
+  /* Refresh on tab focus or window focus so Admin updates reflect immediately even without Realtime */
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && listeners.size > 0) {
+      notifyListeners();
+    }
+  });
+  window.addEventListener("focus", () => {
+    if (listeners.size > 0) {
       notifyListeners();
     }
   });
@@ -365,6 +421,5 @@
     subscribe,
     renderBrandHtml,
     buildWhatsAppUrl,
-    getLastError: () => lastFetchError,
   };
 })();

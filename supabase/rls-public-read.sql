@@ -12,7 +12,8 @@ GRANT SELECT ON public."Table" TO anon;
 -- 2. Enable Row Level Security (keeps table protected)
 ALTER TABLE public."Table" ENABLE ROW LEVEL SECURITY;
 
--- 3. Drop old policy if re-running, then allow public read-only for in-stock rows
+-- 3. Drop old policy if re-running, then allow public read-only for active products
+--    (Admin Dashboard manages visibility via Status/Satus; Stock may default to 0)
 DROP POLICY IF EXISTS "Public read in-stock products" ON public."Table";
 
 CREATE POLICY "Public read in-stock products"
@@ -20,7 +21,7 @@ ON public."Table"
 FOR SELECT
 TO anon, authenticated
 USING (
-  COALESCE(NULLIF(trim("Stock"::text), '')::numeric, 0) > 0
+  COALESCE("Satus", true) = true
 );
 
 -- 4. Allow public read-only access to images inside bucket "PRODUCT PHOTOS"

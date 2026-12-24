@@ -12,6 +12,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const bulkBar = document.getElementById("favBulkBar");
   const bulkWaBtn = document.getElementById("favBulkWaBtn");
 
+  const esc = (v) =>
+    String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
   const renderFavorites = () => {
     const api = window.DSFavorites;
     if (!api || !grid) return;
@@ -55,9 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     grid.innerHTML = items
       .map((item) => {
-        const waText = encodeURIComponent(
-          `Hi Denim Store Kochi, I would like to enquire about ${item.name} (Code: ${item.code}).`
-        );
+        const extraDetails = `Fabric: ${item.fabric}, Ratio: ${item.ratio}, MOQ: ${item.moq}`;
         const fitBadge = item.fit
           ? `<span class="pant-fit-chip">${item.fit}</span>`
           : "";
@@ -116,22 +122,25 @@ document.addEventListener("DOMContentLoaded", () => {
                   <a href="${item.url}" class="pant-details-link">View Details</a>
                   <button type="button" class="fav-remove-btn" data-fav-remove="${item.id}">Remove</button>
                 </div>
-                <a
-                  href="https://wa.me/${api.whatsappNumber}?text=${waText}"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   class="whatsapp-cta-btn"
+                  data-enquire-btn
+                  data-enquire-code="${esc(item.code)}"
+                  data-enquire-name="${esc(item.name)}"
+                  data-enquire-brand="${esc(item.brand)}"
+                  data-enquire-extra="${esc(extraDetails)}"
                 >
                   <span class="whatsapp-cta-label typo-whatsapp-cta">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12.04 2a9.96 9.96 0 0 0-8.52 15.16L2 22l4.98-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-2.95.78.79-2.88-.2-.3a8.25 8.25 0 1 1 6.86 3.73Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.75 6.75 0 0 1-1.99-1.23 7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.57.12.17 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z" />
                     </svg>
-                    <span>Enquire on WhatsApp</span>
+                    <span>Enquire Now</span>
                   </span>
                   <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </a>
+                </button>
               </div>
             </div>
           </article>

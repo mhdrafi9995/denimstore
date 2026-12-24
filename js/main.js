@@ -196,8 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
     startAutoSlide();
   }
 
-  /* ---------- 5. Wholesale Enquiry Form (WhatsApp) ---------- */
-  const WHATSAPP_NUMBER = "918590853704";
+  /* ---------- 5. Wholesale Enquiry Form (Supabase public.enquiries) ---------- */
   const enquiryForm = document.getElementById("enquiryForm");
   const enquiryName = document.getElementById("enquiryName");
   const enquiryPhone = document.getElementById("enquiryPhone");
@@ -205,42 +204,164 @@ document.addEventListener("DOMContentLoaded", () => {
   const enquiryCategory = document.getElementById("enquiryCategory");
   const enquiryMessage = document.getElementById("enquiryMessage");
   const enquiryStatus = document.getElementById("enquiryStatus");
+  const enquirySubmitBtn = document.getElementById("enquirySubmitBtn");
+  const enquirySubmitText = document.getElementById("enquirySubmitText");
 
-  enquiryForm?.addEventListener("submit", (e) => {
+  const ENQUIRY_DEDUP_KEY = "dsk_last_home_enquiries";
+  const ENQUIRY_DEDUP_WINDOW_MS = 60000; // 60-second duplicate guard
+  let isEnquirySubmitting = false;
+
+  const setEnquiryStatus = (text, color) => {
+    if (!enquiryStatus) return;
+    enquiryStatus.textContent = text;
+    enquiryStatus.style.color = color || "";
+  };
+
+  const setEnquirySubmitting = (loading) => {
+    isEnquirySubmitting = loading;
+    if (enquirySubmitBtn) {
+      enquirySubmitBtn.disabled = loading;
+      enquirySubmitBtn.style.opacity = loading ? "0.7" : "";
+      enquirySubmitBtn.style.cursor = loading ? "not-allowed" : "";
+    }
+    if (enquirySubmitText) {
+      enquirySubmitText.textContent = loading ? "Submitting..." : "Submit Enquiry";
+    }
+  };
+
+  const readRecentEnquiries = () => {
+    try {
+      const raw = sessionStorage.getItem(ENQUIRY_DEDUP_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  };
+
+  const isDuplicateEnquiry = (fingerprint) => {
+    const recent = readRecentEnquiries();
+    const ts = recent[fingerprint];
+    return Boolean(ts && Date.now() - ts < ENQUIRY_DEDUP_WINDOW_MS);
+  };
+
+  const markEnquirySubmitted = (fingerprint) => {
+    try {
+      const recent = readRecentEnquiries();
+      recent[fingerprint] = Date.now();
+      sessionStorage.setItem(ENQUIRY_DEDUP_KEY, JSON.stringify(recent));
+    } catch {
+      /* ignore storage errors */
+    }
+  };
+
+  enquiryForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = enquiryName?.value.trim();
-    const phone = enquiryPhone?.value.trim();
-    const city = enquiryCity?.value.trim();
-    const category = enquiryCategory?.value || "All Wholesale Categories";
-    const message = enquiryMessage?.value.trim();
+    if (isEnquirySubmitting) return;
 
-    if (!name || !phone || phone.length < 8) {
-      if (enquiryStatus) {
-        enquiryStatus.textContent = "Please enter your name and a valid WhatsApp / phone number.";
-        enquiryStatus.style.color = "#f87171";
-      }
+    const shop_name = enquiryName?.value.trim() || "";
+    const mobile = enquiryPhone?.value.trim() || "";
+    const mobileDigits = mobile.replace(/\D/g, "");
+    const location = enquiryCity?.value.trim() || "";
+    const category = enquiryCategory?.value.trim() || "";
+    const requirement = enquiryMessage?.value.trim() || "";
+
+    if (shop_name.length < 2) {
+      setEnquiryStatus("Please enter your shop name.", "#f87171");
+      enquiryName?.focus();
+      return;
+    }
+    if (mobileDigits.length < 10 || mobileDigits.length > 15) {
+      setEnquiryStatus("Please enter a valid mobile number (10–15 digits).", "#f87171");
+      enquiryPhone?.focus();
+      return;
+    }
+    if (location.length < 2) {
+      setEnquiryStatus("Please enter your city / state.", "#f87171");
+      enquiryCity?.focus();
+      return;
+    }
+    if (!category) {
+      setEnquiryStatus("Please select a wholesale category.", "#f87171");
+      enquiryCategory?.focus();
       return;
     }
 
-    const lines = [
-      `Hi Denim Store Kochi,`,
-      `I would like to send a wholesale enquiry:`,
-      ``,
-      `• Name / Shop: ${name}`,
-      `• Phone: ${phone}`,
-      `• Category: ${category}`,
-    ];
-    if (city) lines.push(`• City / State: ${city}`);
-    if (message) lines.push(`• Requirement: ${message}`);
-
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-
-    if (enquiryStatus) {
-      enquiryStatus.textContent = "Opening WhatsApp with your enquiry details...";
-      enquiryStatus.style.color = "#4ade80";
+    const fingerprint = `${shop_name.toLowerCase()}|${mobileDigits}|${location.toLowerCase()}|${category.toLowerCase()}`;
+    if (isDuplicateEnquiry(fingerprint)) {
+      setEnquiryStatus(
+        "This enquiry was already submitted just now. Please wait a moment before submitting again.",
+        "#f87171"
+      );
+      return;
     }
-    enquiryForm.reset();
+
+    const cfg = window.DS_SUPABASE_CONFIG;
+    if (!cfg || !cfg.url || !cfg.publishableKey) {
+      setEnquiryStatus("Enquiry service is temporarily unavailable. Please try again later.", "#f87171");
+      return;
+    }
+
+    /* Map exact columns; status = 'New'; created_at uses database default */
+    const payload = {
+      shop_name,
+      mobile,
+      location,
+      category,
+      requirement: requirement || null,
+      status: "New",
+    };
+
+    setEnquirySubmitting(true);
+    setEnquiryStatus("Submitting your enquiry...", "#9a9a9e");
+
+    try {
+      const res = await fetch(`${cfg.url}/rest/v1/enquiries`, {
+        method: "POST",
+        headers: {
+          apikey: cfg.publishableKey,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const bodyText = await res.text().catch(() => "");
+        let parsed = null;
+        try {
+          parsed = bodyText ? JSON.parse(bodyText) : null;
+        } catch {
+          parsed = null;
+        }
+        const err = new Error(parsed?.message || `Failed to submit enquiry (HTTP ${res.status})`);
+        err.code = parsed?.code || "";
+        err.status = res.status;
+        throw err;
+      }
+
+      markEnquirySubmitted(fingerprint);
+      setEnquiryStatus(
+        "Enquiry submitted successfully! Our Kochi wholesale desk will contact you shortly.",
+        "#4ade80"
+      );
+      enquiryForm.reset();
+    } catch (err) {
+      console.warn("[EnquiryForm] Submit failed:", err);
+      if (err.code === "42501" || err.status === 401 || err.status === 403) {
+        setEnquiryStatus(
+          "Database permission required to submit enquiries. Please run supabase/enquiries-rls.sql in Supabase SQL Editor.",
+          "#f87171"
+        );
+      } else {
+        setEnquiryStatus(
+          err.message || "Could not submit your enquiry. Please try again.",
+          "#f87171"
+        );
+      }
+    } finally {
+      setEnquirySubmitting(false);
+    }
   });
 
   /* ---------- 6. Subtle Scroll Reveal Animation ---------- */
